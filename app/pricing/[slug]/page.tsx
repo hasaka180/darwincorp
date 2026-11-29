@@ -2,7 +2,8 @@ import { notFound } from "next/navigation";
 import ExplorePage from "@/components/ExplorePage";
 import { PRICING_PAGES } from "@/lib/content/resources";
 import { pageMetadata } from "@/lib/seo";
-export const dynamicParams = false;
+// No `dynamicParams = false` here: on Netlify it made every prerendered
+// page of this route answer 404. Unknown slugs still 404 via notFound().
 export function generateStaticParams() { return PRICING_PAGES.map(p => ({ slug: p.slug })); }
 type Props = { params: Promise<{ slug: string }> };
 export async function generateMetadata({ params }: Props) {

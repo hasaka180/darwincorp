@@ -4,7 +4,7 @@ import ContactFooter from "@/components/ContactFooter";
 import { type ContentItem } from "@/lib/cases";
 import { pageMetadata } from "@/lib/seo";
 
-export const metadata = pageMetadata("Work", "Selected branding, web and AI creative projects by Darwin Corp, a creative studio based in Dubai and working worldwide.", "/work");
+export const metadata = pageMetadata("Branding & Website Design Portfolio", "Selected branding, web and AI creative projects by Darwin Corp, a creative studio based in Dubai and working worldwide.", "/work");
 export const revalidate = 86400; // studio saves refresh it immediately
 
 export default async function WorkPage() {

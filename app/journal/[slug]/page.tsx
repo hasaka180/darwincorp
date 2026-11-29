@@ -6,7 +6,7 @@ import JournalView from '@/components/JournalView'
 import ModalCloseButton from '@/components/ModalCloseButton'
 import styles from '@/components/CaseStudyModal.module.css'
 import StructuredData from '@/components/StructuredData'
-import { breadcrumbData, ORGANIZATION_ID, SITE_URL } from '@/lib/seo'
+import { breadcrumbData, cleanStudioJsonLd, ORGANIZATION_ID, SITE_URL } from '@/lib/seo'
 
 export const revalidate = 86400
 
@@ -28,7 +28,9 @@ export async function generateMetadata({
   const data = await getItem(slug)
   if (!data || itemType(data) !== 'journal') return {}
   const p = data as JournalPost
-  const title = p.metaTitle ? { absolute: p.metaTitle } : p.title
+  // Long headlines skip the " - Darwin Corp" suffix, which only pushed them
+  // further past what a results page shows.
+  const title = p.metaTitle ? { absolute: p.metaTitle } : p.title.length > 45 ? { absolute: p.title } : p.title
   const description = p.metaDescription || p.excerpt || `${p.title}, from the Darwin Corp journal.`
   return {
     title,
@@ -74,6 +76,8 @@ export default async function JournalPostPage({ params }: { params: Promise<{ sl
     mainEntityOfPage: { '@type': 'WebPage', '@id': shareUrl },
   }
 
+  const studioLd = cleanStudioJsonLd(p.jsonLd)
+
   // FAQPage JSON-LD (AEO) when the post has FAQs.
   const faqLd =
     p.faqs && p.faqs.length > 0
@@ -92,9 +96,10 @@ export default async function JournalPostPage({ params }: { params: Promise<{ sl
     <div className={styles.pageWrap}>
       <StructuredData data={breadcrumbData([{ label: 'Home', href: '/' }, { label: 'Journal', href: '/journal' }, { label: p.title, href: `/journal/${p.slug}` }])} />
       {/* A post can supply its own JSON-LD in the studio; when it does, that
-          replaces these defaults rather than duplicating them. */}
-      {p.jsonLd && p.jsonLd.trim() ? (
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: p.jsonLd }} />
+          replaces these defaults rather than duplicating them. It used to be
+          injected raw, so invalid JSON shipped as broken markup. */}
+      {studioLd ? (
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: studioLd }} />
       ) : (
         <>
           <script

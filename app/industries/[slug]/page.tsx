@@ -2,7 +2,8 @@ import { notFound } from "next/navigation";
 import ExplorePage from "@/components/ExplorePage";
 import { INDUSTRY_PAGES } from "@/lib/content/industries";
 import { pageMetadata } from "@/lib/seo";
-export const dynamicParams = false;
+// No `dynamicParams = false` here: on Netlify it made every prerendered
+// page of this route answer 404. Unknown slugs still 404 via notFound().
 // real-estate has its own bespoke page (app/industries/real-estate)
 export function generateStaticParams() { return INDUSTRY_PAGES.filter(p => p.slug !== "real-estate").map(p => ({ slug: p.slug })); }
 type Props = { params: Promise<{ slug: string }> };

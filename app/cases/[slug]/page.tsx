@@ -6,7 +6,7 @@ import CaseStudyView from '@/components/CaseStudyView'
 import ModalCloseButton from '@/components/ModalCloseButton'
 import styles from '@/components/CaseStudyModal.module.css'
 import StructuredData from '@/components/StructuredData'
-import { breadcrumbData, ORGANIZATION_ID, SITE_URL } from '@/lib/seo'
+import { breadcrumbData, cleanStudioJsonLd, ORGANIZATION_ID, SITE_URL } from '@/lib/seo'
 import { DEFAULT_CASE_LINKS, PROJECT_CONTEXT } from '@/lib/content/project-links'
 import { CtaPanel } from '@/components/ww/Kit'
 
@@ -40,7 +40,9 @@ export async function generateMetadata({
   const data = await getItem(slug)
   if (!data || itemType(data) === 'journal') return {}
   const c = data as CaseStudy
-  const title = c.metaTitle ? { absolute: c.metaTitle } : c.title
+  // Long headlines skip the " - Darwin Corp" suffix, which only pushed them
+  // further past what a results page shows.
+  const title = c.metaTitle ? { absolute: c.metaTitle } : c.title.length > 45 ? { absolute: c.title } : c.title
   const description = c.metaDescription || c.intro || `${c.title}, a case study by Darwin Corp.`
   return {
     title,
@@ -81,16 +83,8 @@ export default async function CasePage({ params }: { params: Promise<{ slug: str
     about: c.client || undefined,
   }
 
-  // JSON-LD written in the studio. Parsed here so a typo can't ship invalid
-  // markup, and re-serialised so a stray "</script>" can't break the page.
-  let studioLd: string | null = null
-  if (c.jsonLd && c.jsonLd.trim()) {
-    try {
-      studioLd = JSON.stringify(JSON.parse(c.jsonLd)).replace(/</g, '\\u003c')
-    } catch {
-      studioLd = null
-    }
-  }
+  // JSON-LD written in the studio, validated and cleaned (see cleanStudioJsonLd).
+  const studioLd = cleanStudioJsonLd(c.jsonLd)
 
   // FAQPage JSON-LD when the case has FAQs, unless the studio JSON-LD already
   // carries one: two FAQPage blocks on one URL is a Search Console error.

@@ -9,6 +9,8 @@ export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   alternates: { canonical: "/links" },
+  // A link-in-bio hub of 17 words: kept for visitors, out of the index.
+  robots: { index: false, follow: true },
   openGraph: {
     type: "website",
     title: TITLE,

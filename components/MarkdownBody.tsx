@@ -8,6 +8,11 @@ import PostEmbed from './PostEmbed'
 // or X link as the post. Wrappers are spans because react-markdown places
 // images inside a <p>.
 const components: Components = {
+  // The page around a body already has its h1 (the post or case title). A
+  // body that opens with "# Title" gave the page two, so it drops a level.
+  h1({ children }) {
+    return <h2>{children}</h2>
+  },
   img({ src, alt }) {
     const url = typeof src === 'string' ? src : ''
     const label = alt && alt !== 'video' ? alt : undefined
