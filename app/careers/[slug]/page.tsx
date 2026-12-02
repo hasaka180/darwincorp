@@ -29,7 +29,12 @@ export async function generateMetadata({
   if (!role) return { title: "Role not found" };
 
   const title = `${role.title} - Careers`;
-  const description = `${role.blurb} ${role.types.join(" / ")} in ${role.location}.`;
+  // Search results cut descriptions at about 160 characters, so drop the
+  // contract types when they would push it past that.
+  const full = `${role.blurb} ${role.types.join(" / ")} in ${role.location}.`;
+  const description = full.length <= 160 ? full : `${role.blurb} Based in ${role.location}.`;
+  // A page that sets its own openGraph replaces the layout's, image included.
+  const image = "/opengraph-image.jpg";
   return {
     title,
     description,
@@ -39,8 +44,9 @@ export async function generateMetadata({
       title,
       description,
       url: `${SITE_URL}/careers/${role.slug}`,
+      images: [{ url: image }],
     },
-    twitter: { card: "summary_large_image", title, description },
+    twitter: { card: "summary_large_image", title, description, images: [image] },
   };
 }
 

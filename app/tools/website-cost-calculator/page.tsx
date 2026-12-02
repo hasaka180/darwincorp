@@ -9,7 +9,7 @@ import styles from "@/components/ExplorePage.module.css";
 
 const PATH = "/tools/website-cost-calculator";
 const TITLE = "Website Cost Calculator Dubai";
-const DESCRIPTION = "How much does a website cost in Dubai? Estimate a new website or redesign in AED, from starter sites to e-commerce, with add-ons and branding. Free, instant and no sign-up.";
+const DESCRIPTION = "How much does a website cost in Dubai? Estimate a new site or redesign in AED, from starter sites to e-commerce. Free, instant and no sign-up.";
 
 export const metadata = pageMetadata(TITLE, DESCRIPTION, PATH);
 

@@ -6,7 +6,7 @@ import { getPublishedItems } from "@/lib/published-content";
 import { byPostedDate, JOURNAL_CATEGORIES } from "@/lib/content/journal";
 import { pageMetadata } from "@/lib/seo";
 
-export const metadata = pageMetadata("Journal", "Blogs from Darwin Corp on brands, design, technology and the digital world.", "/journal");
+export const metadata = pageMetadata("Journal: Branding, Design & Web Insights", "Blogs from Darwin Corp on brands, design, technology and the digital world.", "/journal");
 export const revalidate = 86400; // studio saves refresh it immediately
 
 export default async function JournalPage() {

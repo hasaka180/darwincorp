@@ -14,7 +14,7 @@ import { breadcrumbData, pageMetadata, SITE_URL } from "@/lib/seo";
 // "brand identity design dubai". Absolute, so the brand isn't appended twice.
 const TITLE = "Branding Agency in Dubai | Brand Identity Design — Darwin Corp";
 const DESCRIPTION =
-  "Strategy-led brand identity from a Dubai branding studio: positioning, naming, logo design, visual identity, bilingual guidelines and brand applications, built as one system.";
+  "Strategy-led brand identity from a Dubai branding studio: positioning, naming, logo design, visual identity and bilingual guidelines, built as one system.";
 const PATH = "/services/brand-identity";
 
 export const metadata: Metadata = pageMetadata({ absolute: TITLE }, DESCRIPTION, PATH, "/video/brand-identity.png");

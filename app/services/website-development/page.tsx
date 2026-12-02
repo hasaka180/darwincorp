@@ -15,7 +15,7 @@ import { breadcrumbData, pageMetadata, SITE_URL } from "@/lib/seo";
 // doesn't add the brand a second time. Keep the Service name below in step.
 const TITLE = "Website Design & Development Company in Dubai | Darwin Corp";
 const DESCRIPTION =
-  "Custom website design and development from our Dubai studio: strategy, UX, bespoke design, fast builds, a CMS your team can edit and enquiry tracking from launch day.";
+  "Custom website design and development from our Dubai studio: strategy, UX, bespoke design, fast builds and a CMS your team can edit from launch day.";
 const PATH = "/services/website-development";
 
 export const metadata: Metadata = pageMetadata({ absolute: TITLE }, DESCRIPTION, PATH, "/video/website.jpg");

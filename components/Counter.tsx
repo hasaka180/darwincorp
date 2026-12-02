@@ -1,6 +1,10 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useState } from "react";
+
+function prefersReducedMotion(): boolean {
+  return window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
+}
 
 type Props = {
   value: number;
@@ -18,14 +22,19 @@ export default function Counter({
   delay = 0,
   start = true,
 }: Props) {
-  const [n, setN] = useState(0);
+  // The server HTML carries the real figure, so crawlers, link previews and
+  // audit tools that never run the count-up still read it rather than "0".
+  const [n, setN] = useState(value);
+
+  // Drop to zero before the first client paint, so the count-up still starts
+  // from nothing for visitors who will actually see it play.
+  useLayoutEffect(() => {
+    if (!prefersReducedMotion()) setN(0);
+  }, []);
 
   useEffect(() => {
     if (!start) return;
-    const reduce =
-      typeof window !== "undefined" &&
-      window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-    if (reduce) {
+    if (prefersReducedMotion()) {
       setN(value);
       return;
     }

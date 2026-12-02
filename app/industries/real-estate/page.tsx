@@ -20,7 +20,7 @@ import "./real-estate.css";
 
 const TITLE = "Real Estate Website Design & Development";
 const DESCRIPTION =
-  "Real estate website design and development by Darwin Corp, Dubai. Custom-coded property websites, off-plan launch pages, property search and branding for agencies and developers.";
+  "Real estate website design in Dubai: custom property websites, off-plan launch pages, property search and branding for agencies and developers.";
 
 export const metadata = pageMetadata(TITLE, DESCRIPTION, "/industries/real-estate");
 

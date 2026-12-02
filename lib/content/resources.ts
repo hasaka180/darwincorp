@@ -100,7 +100,7 @@ export const PRICING_PAGES: LandingPage[] = [
   },
   {
     slug: "branding", title: "Branding Pricing", heading: "Invest in a brand you can build on.", eyebrow: "Pricing · Branding",
-    description: "Explore the scope behind logo, visual identity and full branding projects. Darwin provides custom quotations based on strategy, applications and delivery requirements.",
+    description: "Branding prices in Dubai: the scope behind logo, visual identity and full branding projects, with custom quotes based on strategy and applications.",
     image: "/video/brand-identity.png", imageAlt: "Darwin visual identity artwork",
     intro: "Branding is not a single deliverable. The scope depends on whether you need a practical visual foundation, a new strategic direction or a wider rollout across the business.",
     sections: [{ title: "Visual foundation", body: "For a business with clear positioning that needs a coherent visual identity. The focus is on the mark and the system around it.", items: ["Custom quote", "Logo and agreed variations", "Typography and colour", "Essential usage guidance"] }, { title: "Complete brand identity", body: "For a new business or a meaningful repositioning. Strategy and messaging inform the visual language and the first set of applications.", items: ["Custom quote", "Discovery and positioning", "Visual identity system", "Messaging and guidelines as scoped"] }, { title: "Brand rollout", body: "For a team taking the identity across multiple formats. Application count, production requirements and coordination determine the delivery scope.", items: ["Custom quote", "Digital and print applications", "Packaging or campaign assets", "Templates and team handover"] }],
