@@ -96,6 +96,36 @@ export const SERVICES: Service[] = [
       { title: "Fast to market", body: "Concept to finished frames in days, so you can move with the moment." },
     ],
   },
+  {
+    // Has its own bespoke page (app/services/gtm-engineering); this entry feeds
+    // the services index, sitemap, llms.txt and the homepage offer catalog.
+    slug: "gtm-engineering",
+    num: "04",
+    title: "GTM Engineering",
+    tagline: "Data Pipelines · Automation · AI Agents",
+    summary:
+      "Go-to-market systems that connect your data, automate the busywork and put AI to work on growth, with a person approving every step.",
+    cover: "/assets/gtm/cover.jpg",
+    heroSubtitle:
+      "The data, automation and AI systems behind marketing and sales, engineered as one.",
+    overview:
+      "We combine marketing, sales, data and software engineering into one system: pipelines into a central warehouse, AI agents that find opportunities, and workflows that act on them through APIs.",
+    capabilities: [
+      "Data Pipelines",
+      "Warehouse & Reporting",
+      "Lead Enrichment",
+      "CRM Automation",
+      "AI Agents",
+      "Lifecycle Journeys",
+      "Attribution",
+      "Human Approval Flows",
+    ],
+    features: [
+      { title: "One source of truth", body: "Every source piped into one warehouse both teams trust." },
+      { title: "Automation with a human in the loop", body: "Agents draft and suggest; a person approves what customers see." },
+      { title: "A system that learns", body: "Every result flows back in and informs the next decision." },
+    ],
+  },
 ];
 
 export const getService = (slug: string) =>

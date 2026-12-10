@@ -133,6 +133,8 @@ export const KNOWS_ABOUT = [
   "Brand identity",
   "UI/UX design",
   "AI creative production",
+  "GTM engineering",
+  "Marketing automation",
   "WebGL and 3D web experiences",
 ];
 

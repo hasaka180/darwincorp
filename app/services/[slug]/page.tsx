@@ -8,8 +8,8 @@ import StructuredData from "@/components/StructuredData";
 import { pageMetadata, breadcrumbData, SITE_URL } from "@/lib/seo";
 
 export function generateStaticParams() {
-  // brand-identity and website-development have their own bespoke pages.
-  const BESPOKE = ["brand-identity", "website-development"];
+  // brand-identity, website-development and gtm-engineering have their own bespoke pages.
+  const BESPOKE = ["brand-identity", "website-development", "gtm-engineering"];
   return [...SERVICES.filter((s) => !BESPOKE.includes(s.slug)), ...SERVICE_PAGES].map((s) => ({
     slug: s.slug,
   }));

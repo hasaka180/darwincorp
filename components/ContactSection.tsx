@@ -14,6 +14,7 @@ const SERVICES = [
   "UI/UX design",
   "Motion design",
   "AI creatives",
+  "GTM engineering",
   "Something else",
 ];
 

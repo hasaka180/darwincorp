@@ -1,0 +1,342 @@
+/* ================= GTM ENGINEERING =================
+   The node diagram (gtmf-) and the page's own blocks (gtmp-). Colours come
+   from the homepage dream scene: coral #ff5b3a, lilac #c4a5cf, rose #c64f65
+   on the plum night of the .ww panels. */
+
+.gtmf {
+  --gtmf-coral: #ff5b3a;
+  --gtmf-lilac: #c4a5cf;
+  --gtmf-ease: var(--ww-ease, cubic-bezier(0.16, 0.8, 0.24, 1));
+  position: relative;
+  z-index: 1;
+  margin-top: clamp(8px, 2vw, 24px);
+}
+.gtmf-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- Drawing ---------- */
+.gtmf-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+/* The wide drawing borrows half the gutter on each side, so its labels stay
+   close to full size on laptop screens. */
+.gtmf-svg--wide { width: calc(100% + var(--page-gutter)); margin-inline: calc(var(--page-gutter) / -2); }
+.gtmf-svg--tall { display: none; max-width: 420px; margin-inline: auto; }
+@media (max-width: 1099px) {
+  .gtmf-svg--wide { display: none; }
+  .gtmf-svg--tall { display: block; }
+}
+
+.gtmf-edge__base {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.14);
+  stroke-width: 1.5;
+  transition: stroke 0.5s ease;
+}
+.gtmf-edge__flow {
+  fill: none;
+  stroke: var(--gtmf-lilac);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-dasharray: 2 10;
+  opacity: 0.45;
+  animation: gtmf-flow 1.2s linear infinite;
+  transition: stroke 0.5s ease, opacity 0.5s ease, stroke-width 0.5s ease;
+}
+.gtmf-edge.is-hot .gtmf-edge__base { stroke: rgba(255, 91, 58, 0.35); }
+.gtmf-edge.is-hot .gtmf-edge__flow { stroke: var(--gtmf-coral); stroke-width: 2.2; opacity: 1; animation-duration: 0.6s; }
+.gtmf-edge--loop .gtmf-edge__base { stroke-dasharray: 5 6; }
+.gtmf-arrow { fill: rgba(255, 255, 255, 0.45); }
+@keyframes gtmf-flow { to { stroke-dashoffset: -24; } }
+
+.gtmf-packet { fill: #fff; opacity: 0.85; }
+.gtmf-packet--loop { fill: var(--gtmf-lilac); }
+
+.gtmf-src, .gtmf-node, .gtmf-note { cursor: pointer; }
+.gtmf-src__dot {
+  fill: #1d0f2b;
+  stroke: rgba(196, 165, 207, 0.6);
+  stroke-width: 1.5;
+  transition: fill 0.5s ease, stroke 0.5s ease;
+}
+.gtmf-src.is-on .gtmf-src__dot { fill: var(--gtmf-coral); stroke: var(--gtmf-coral); }
+.gtmf-src__label {
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  fill: rgba(255, 255, 255, 0.62);
+  text-transform: uppercase;
+}
+.gtmf-svg--tall .gtmf-src__label { font-size: 11px; letter-spacing: 0.1em; }
+
+.gtmf-node__halo {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: opacity 0.6s ease;
+}
+.gtmf-node__disc {
+  fill: #1d0f2b;
+  stroke: rgba(196, 165, 207, 0.45);
+  stroke-width: 1.5;
+  transition: fill 0.5s ease, stroke 0.5s ease;
+}
+.gtmf-node__icon {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.82);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: stroke 0.5s ease, fill 0.5s ease;
+}
+.gtmf-node__icon--fill { fill: rgba(255, 255, 255, 0.82); stroke: none; }
+.gtmf-node:hover .gtmf-node__disc { stroke: #fff; }
+.gtmf-node.is-on .gtmf-node__halo { opacity: 1; animation: gtmf-pulse 1.8s ease-in-out infinite; }
+.gtmf-node.is-on .gtmf-node__disc { fill: #2a1233; stroke: var(--gtmf-coral); stroke-width: 2; }
+.gtmf-node.is-on .gtmf-node__icon { stroke: #fff; }
+.gtmf-node.is-on .gtmf-node__icon--fill { fill: var(--gtmf-coral); }
+@keyframes gtmf-pulse { 50% { transform: scale(1.14); } }
+
+/* Annotations: dim until their stage comes round, then the leader draws in
+   and the text slides after it. */
+.gtmf-note { opacity: 0.42; transition: opacity 0.5s ease; }
+.gtmf-note.is-on { opacity: 1; }
+.gtmf-note__lead { fill: none; stroke: rgba(255, 255, 255, 0.5); stroke-width: 1; stroke-dasharray: 1; stroke-dashoffset: 0; }
+.gtmf-note__dot { fill: rgba(255, 255, 255, 0.6); }
+.gtmf-note.is-on .gtmf-note__lead { stroke: var(--gtmf-coral); animation: gtmf-draw 0.7s var(--gtmf-ease) both; }
+.gtmf-note.is-on .gtmf-note__dot { fill: var(--gtmf-coral); }
+.gtmf-note.is-on text { animation: gtmf-in 0.6s var(--gtmf-ease) 0.15s both; }
+.gtmf-note__k { font-family: var(--title-font); font-size: 19px; letter-spacing: 0.08em; fill: rgba(255, 255, 255, 0.72); }
+.gtmf-note.is-on .gtmf-note__k { fill: var(--gtmf-coral); }
+.gtmf-note__t { font-family: var(--ww-serif, serif); font-size: 23px; fill: #fff; }
+.gtmf-note__l { font-family: var(--font-body); font-size: 14.5px; fill: rgba(255, 255, 255, 0.7); }
+.gtmf-svg--tall .gtmf-note__k { font-size: 15px; }
+.gtmf-svg--tall .gtmf-note__t { font-size: 18px; }
+.gtmf-svg--tall .gtmf-note__l { font-size: 12.5px; }
+@keyframes gtmf-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes gtmf-in { from { opacity: 0; transform: translateX(-8px); } to { opacity: 1; transform: none; } }
+
+/* ---------- Tabs ---------- */
+.gtmf-controls {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: clamp(18px, 2.4vw, 30px);
+  padding-top: 6px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+.gtmf-tabs { flex: 1; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
+.gtmf-tab {
+  appearance: none;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0 8px;
+  padding: 10px 2px 8px;
+  border: 0;
+  background: none;
+  color: rgba(255, 255, 255, 0.5);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+.gtmf-tab:hover { color: rgba(255, 255, 255, 0.85); }
+.gtmf-tab.is-on { color: #fff; }
+.gtmf-tab:focus-visible { outline: 2px solid var(--gtmf-lilac); outline-offset: 2px; border-radius: 6px; }
+.gtmf-tab__n { font-family: var(--title-font); font-size: 1.05rem; letter-spacing: 0.08em; }
+.gtmf-tab__v { align-self: center; font-weight: 600; font-size: 0.68rem; letter-spacing: 0.16em; text-transform: uppercase; }
+.gtmf-tab__bar { grid-column: 1 / -1; height: 2px; margin-top: 10px; overflow: hidden; border-radius: 2px; background: rgba(255, 255, 255, 0.14); }
+.gtmf-tab__bar span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--gtmf-coral), var(--gtmf-lilac));
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.gtmf-tab.is-done .gtmf-tab__bar span { transform: scaleX(1); opacity: 0.35; }
+.gtmf-tab.is-on .gtmf-tab__bar span { transform: scaleX(1); }
+.gtmf.is-playing .gtmf-tab.is-on .gtmf-tab__bar span { animation: gtmf-fill var(--gtmf-step) linear both; }
+@keyframes gtmf-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+.gtmf-play {
+  appearance: none;
+  flex: none;
+  padding: 9px 15px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 999px;
+  background: transparent;
+  color: #fff;
+  font: 600 0.64rem/1 var(--font-body);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color 0.3s ease, background 0.3s ease;
+}
+.gtmf-play:hover { border-color: #fff; background: rgba(255, 255, 255, 0.06); }
+.gtmf-play:focus-visible { outline: 2px solid var(--gtmf-lilac); outline-offset: 2px; }
+
+/* ---------- Stage detail ---------- */
+/* Every panel sits in the same grid cell, so the block is as tall as the
+   longest one and nothing below jumps while the stages change. */
+.gtmf-panels { display: grid; margin-top: clamp(22px, 2.8vw, 38px); }
+.gtmf-panel {
+  grid-area: 1 / 1;
+  display: grid;
+  grid-template-columns: minmax(150px, 230px) minmax(0, 1fr);
+  gap: clamp(20px, 3vw, 44px);
+  align-items: start;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: opacity 0.4s ease, transform 0.6s var(--gtmf-ease), visibility 0s linear 0.4s;
+}
+.gtmf-panel.is-on {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition: opacity 0.5s ease 0.1s, transform 0.6s var(--gtmf-ease) 0.1s, visibility 0s;
+}
+.gtmf-panel__img {
+  display: block;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: clamp(14px, 1.4vw, 20px);
+  background: #120a1d;
+  box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+.gtmf-panel__img img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.gtmf-panel__text { display: grid; align-content: start; }
+.gtmf-panel__k { font-weight: 600; font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gtmf-coral); }
+.gtmf-panel__t {
+  margin-top: 12px;
+  font-family: var(--ww-serif, serif);
+  font-weight: 400;
+  font-size: clamp(1.9rem, 3vw, 2.7rem);
+  line-height: 1.02;
+  text-transform: uppercase;
+}
+.gtmf-panel__p { margin-top: 16px; max-width: 58ch; font-size: 0.95rem; line-height: 1.65; color: rgba(255, 255, 255, 0.72); }
+.gtmf-chips { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 20px; }
+.gtmf-chips li {
+  padding: 6px 11px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+@media (max-width: 699px) {
+  /* Pause sits above a tab row that scrolls sideways under the thumb. */
+  .gtmf-controls { flex-direction: column-reverse; align-items: flex-end; gap: 6px; padding-top: 12px; }
+  .gtmf-tabs {
+    display: flex;
+    width: calc(100% + var(--page-gutter) * 2);
+    margin-inline: calc(var(--page-gutter) * -1);
+    padding-inline: var(--page-gutter);
+    gap: 6px;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+  }
+  .gtmf-tabs::-webkit-scrollbar { display: none; }
+  .gtmf-tab { flex: 0 0 auto; min-width: 108px; scroll-snap-align: center; }
+  /* Photo beside the stage name, description full width under both. */
+  .gtmf-panel { grid-template-columns: 96px minmax(0, 1fr); grid-template-areas: "img k" "img t" "p p" "c c"; gap: 0 16px; }
+  .gtmf-panel__img { grid-area: img; border-radius: 12px; }
+  .gtmf-panel__text { display: contents; }
+  .gtmf-panel__k { grid-area: k; align-self: end; }
+  .gtmf-panel__t { grid-area: t; margin-top: 8px; font-size: 1.6rem; }
+  .gtmf-panel__p { grid-area: p; margin-top: 18px; font-size: 0.9rem; }
+  .gtmf-chips { grid-area: c; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gtmf-edge__flow, .gtmf-node.is-on .gtmf-node__halo, .gtmf-note.is-on .gtmf-note__lead, .gtmf-note.is-on text { animation: none; }
+  .gtmf-note { opacity: 0.6; }
+  .gtmf-panel, .gtmf-panel.is-on { transition: none; transform: none; }
+}
+
+/* ================= Page blocks ================= */
+
+/* A film still with a caption, in a light section's heading column. */
+.gtmp-figure { margin: clamp(26px, 3vw, 38px) 0 0; max-width: 360px; }
+.gtmp-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: clamp(16px, 1.6vw, 22px);
+  box-shadow: 0 40px 70px -40px rgba(27, 16, 38, 0.65);
+}
+.gtmp-figure figcaption { margin-top: 12px; font-size: 0.78rem; line-height: 1.5; color: var(--ww-muted); }
+
+/* Definition: the one-sentence answer, set apart so it reads as the answer. */
+.gtmp-answer {
+  padding: 18px 0 18px 20px;
+  border-left: 2px solid transparent;
+  border-image: linear-gradient(180deg, #ff5b3a, #9867b3) 1;
+  font-size: 1.06rem !important;
+  line-height: 1.6 !important;
+  color: var(--ww-ink) !important;
+}
+
+/* The film: a phone-shaped player beside its summary. */
+.gtmp-film { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: clamp(36px, 6vw, 100px); align-items: center; }
+.gtmp-film__player {
+  position: relative;
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+  border-radius: clamp(20px, 2vw, 28px);
+  background: #120a1d;
+  box-shadow: 0 50px 90px -40px rgba(27, 16, 38, 0.8), 0 0 0 1px rgba(11, 11, 13, 0.08), 0 0 80px -20px rgba(178, 77, 147, 0.4);
+}
+.gtmp-film__player video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.gtmp-steps { list-style: none; display: grid; gap: 0; margin-top: 26px; border-top: 1px solid var(--ww-line); counter-reset: gtmp; }
+.gtmp-steps li {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  gap: 10px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--ww-line);
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--ww-muted);
+}
+.gtmp-steps li::before {
+  counter-increment: gtmp;
+  content: counter(gtmp, decimal-leading-zero);
+  font-family: var(--ww-mono);
+  font-size: 1.05rem;
+  color: var(--ww-ink);
+}
+.gtmp-steps strong { color: var(--ww-ink); font-weight: 600; }
+.gtmp-film .ww-body a { color: var(--ww-ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+
+/* The build cards here aren't links, so no hover lift. */
+.gtmp-builds .ww-market:hover { transform: none; box-shadow: none; }
+.gtmp-builds .ww-market:hover::before { opacity: 0; }
+.gtmp-builds .ww-market p { margin-top: 12px; font-size: 0.9rem; line-height: 1.6; color: var(--ww-muted); }
+
+@media (max-width: 900px) {
+  .gtmp-film { grid-template-columns: 1fr; }
+  .gtmp-film__player { width: min(100%, 340px); justify-self: center; }
+  .gtmp-figure { max-width: 420px; }
+}

@@ -5,7 +5,7 @@ import ExpertiseCards from "@/components/ExpertiseCards";
 import { pageMetadata } from "@/lib/seo";
 
 // The hub for every service, so it names the market as well as the work.
-export const metadata = pageMetadata({ absolute: "Branding, Web Design & Creative Services in Dubai | Darwin Corp" }, "Brand identity, website development and AI creative production from Darwin Corp, a creative studio based in Dubai and working worldwide.", "/services");
+export const metadata = pageMetadata({ absolute: "Branding, Web Design & Creative Services in Dubai | Darwin Corp" }, "Brand identity, website development, AI creative production and GTM engineering from Darwin Corp, a creative studio based in Dubai working worldwide.", "/services");
 
 export default function ServicesPage() {
   return (

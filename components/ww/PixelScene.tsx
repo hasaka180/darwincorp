@@ -9,6 +9,9 @@ import { useEffect, useRef, useState } from "react";
  *          the layout to a phone; voxel </> mark.
  *   brand  a brand board constructs a logo (guides, circle, mark), sets type
  *          and colour, then the mark flies onto a social post; voxel & mark.
+ *   gtm    four sources pipe data into a warehouse, an AI node fans it out to
+ *          three outputs, each output is approved, and a loop carries the
+ *          results back into the warehouse; voxel ∞ mark (the feedback loop).
  *
  * Both share copper dunes and a floating voxel mark. Everything except the
  * mark is drawn into a low-resolution colour buffer, then re-rendered as
@@ -16,7 +19,9 @@ import { useEffect, useRef, useState } from "react";
  * painter's-algorithm voxel renderer on the same 2D canvas, so no WebGL.
  */
 
-export type PixelVariant = "web" | "brand";
+export type PixelVariant = "web" | "brand" | "gtm";
+/** hero: a service-page hero; card: the homepage service card and its detail view. */
+export type PixelFrame = "hero" | "card";
 
 type RGB = [number, number, number];
 const LILAC: RGB = [230, 201, 219];
@@ -45,6 +50,17 @@ function webGlyph(): string[] {
   }
   return rows.map((r) => r.join(""));
 }
+
+/** The feedback loop as a lemniscate, crossing in the middle. */
+const INFINITY = [
+  "..###.......###..",
+  ".##..##...##..##.",
+  "##....##.##....##",
+  "##.....###.....##",
+  "##....##.##....##",
+  ".##..##...##..##.",
+  "..###.......###..",
+];
 
 const AMPERSAND = [
   "..####.....",
@@ -144,9 +160,31 @@ function drawMark(ctx: CanvasRenderingContext2D, faces: ReturnType<typeof buildM
 
 /* ---------- Layout ---------- */
 
-function layout(w: number, h: number, variant: PixelVariant) {
+function layout(w: number, h: number, variant: PixelVariant, frame: PixelFrame = "hero") {
   // The ampersand is taller than </>, so it gets smaller voxels.
   const k = variant === "brand" ? 0.98 : 1;
+  if (frame === "card") {
+    // The card's icon and title cover its lower half, so everything sits
+    // above them: the drawing up top, the mark between drawing and title.
+    if (w / h > 1.15) {
+      // Landscape card (two-up and phone layouts): drawing left, mark right.
+      return {
+        wide: false,
+        board: { x: w * 0.06, y: h * 0.09, w: w * 0.3, h: h * 0.3 },
+        phone: { x: w * 0.5, y: h * 0.09, w: w * 0.12, h: h * 0.3 },
+        mark: { x: w * 0.8, y: h * 0.27, s: Math.min(w * 0.014, h * 0.026) },
+        dunes: h * 0.93,
+      };
+    }
+    return {
+      wide: false,
+      board: { x: w * 0.07, y: h * 0.07, w: w * 0.5, h: h * 0.25 },
+      phone: { x: w * 0.72, y: h * 0.07, w: w * 0.21, h: h * 0.25 },
+      mark: { x: w * 0.5, y: h * 0.43, s: w * 0.021 },
+      // Low, so the dune dots stay under the title rather than behind it.
+      dunes: h * 0.93,
+    };
+  }
   if (w / h > 1.15) {
     const bw = w * 0.24, pw = w * 0.092;
     return {
@@ -458,12 +496,174 @@ function paintBrand(b: CanvasRenderingContext2D, step: number, L: Layout, p: num
   }
 }
 
+/* ---------- GTM: sources → warehouse → AI → outputs → approval → loop ---------- */
+
+type P2 = [number, number];
+const cubic = (a: P2, b: P2, c: P2, d: P2, t: number): P2 => {
+  const u = 1 - t;
+  return [
+    u * u * u * a[0] + 3 * u * u * t * b[0] + 3 * u * t * t * c[0] + t * t * t * d[0],
+    u * u * u * a[1] + 3 * u * u * t * b[1] + 3 * u * t * t * c[1] + t * t * t * d[1],
+  ];
+};
+
+/** A cubic drawn up to q of its length, optionally dashed. */
+function strokeCubic(b: CanvasRenderingContext2D, pts: [P2, P2, P2, P2], q: number, col: string, dash = 0) {
+  if (q <= 0) return;
+  const n = 40;
+  b.strokeStyle = col;
+  b.beginPath();
+  for (let i = 0; i <= n * q; i++) {
+    const [x, y] = cubic(...pts, i / n);
+    if (dash && Math.floor(i / dash) % 2) { b.moveTo(x, y); continue; }
+    if (i === 0) b.moveTo(x, y); else b.lineTo(x, y);
+  }
+  b.stroke();
+}
+
+function packet(b: CanvasRenderingContext2D, pts: [P2, P2, P2, P2], t: number, r: number, a: number, col: RGB = [255, 255, 255]) {
+  if (a <= 0) return;
+  const [x, y] = cubic(...pts, t);
+  b.beginPath();
+  b.arc(x, y, r, 0, TAU);
+  b.fillStyle = rgba(col, a);
+  b.fill();
+}
+
+function sparkle(b: CanvasRenderingContext2D, x: number, y: number, r: number, fill: string) {
+  b.beginPath();
+  b.moveTo(x, y - r);
+  b.quadraticCurveTo(x, y, x + r, y);
+  b.quadraticCurveTo(x, y, x, y + r);
+  b.quadraticCurveTo(x, y, x - r, y);
+  b.quadraticCurveTo(x, y, x, y - r);
+  b.fillStyle = fill;
+  b.fill();
+}
+
+function paintGtm(b: CanvasRenderingContext2D, step: number, L: Layout, p: number) {
+  const c = (v: number) => v / step;
+  const fade = 1 - seg(p, 0.92, 0.99);
+  // The drawing spans the board and phone slots of the other variants.
+  const R = { x: c(L.board.x), y: c(L.board.y), w: c(L.phone.x + L.phone.w - L.board.x), h: c(L.board.h) };
+  const X = (u: number) => R.x + u * R.w;
+  const Y = (v: number) => R.y + v * R.h;
+  const P = (u: number, v: number): P2 => [X(u), Y(v)];
+  const cell = Math.max(0.8, Math.min(R.w, R.h * 2.4) / 90);
+  b.lineWidth = Math.max(0.7, cell * 0.8);
+
+  // 1. Sources and their pipes into the warehouse.
+  const srcV = [0.1, 0.37, 0.63, 0.9];
+  const merge: P2 = P(0.3, 0.5);
+  const pipes = srcV.map((v) => [P(0.05, v), P(0.17, v), P(0.19, 0.5), merge] as [P2, P2, P2, P2]);
+  srcV.forEach((v, i) => {
+    const a = seg(p, 0.02 + i * 0.025, 0.07 + i * 0.025) * fade;
+    if (a <= 0) return;
+    const s = 2.4 * cell;
+    roundRect(b, X(0.05) - s, Y(v) - s, s * 2, s * 2, s * 0.5);
+    b.fillStyle = rgba([CORAL, ROSE, ORCHID, LAVENDER][i], 0.9 * a);
+    b.fill();
+    strokeCubic(b, pipes[i], seg(p, 0.08 + i * 0.02, 0.2 + i * 0.02), rgba(LAVENDER, 0.55 * fade));
+  });
+
+  // 2. The warehouse: a cylinder that fills as the data arrives.
+  const wx = X(0.38), wy = Y(0.5), ww = Math.max(4, R.w * 0.055), wh = R.h * 0.34, ry = Math.max(1, ww * 0.32);
+  const pw = seg(p, 0.16, 0.24) * fade;
+  if (pw > 0) {
+    const lvl = seg(p, 0.22, 0.36);
+    if (lvl > 0) {
+      const top = wy + wh - wh * 2 * lvl;
+      const g = b.createLinearGradient(0, wy - wh, 0, wy + wh);
+      g.addColorStop(0, rgba(CORAL, 0.95 * fade));
+      g.addColorStop(0.55, rgba(ROSE, 0.85 * fade));
+      g.addColorStop(1, rgba(ORCHID, 0.8 * fade));
+      b.fillStyle = g;
+      b.beginPath();
+      b.ellipse(wx, wy + wh, ww, ry, 0, 0, Math.PI);
+      b.lineTo(wx - ww, top);
+      b.ellipse(wx, top, ww, ry, 0, Math.PI, TAU);
+      b.closePath();
+      b.fill();
+    }
+    b.strokeStyle = rgba(LILAC, 0.95 * pw);
+    b.beginPath();
+    b.ellipse(wx, wy - wh, ww, ry, 0, 0, TAU);
+    b.moveTo(wx - ww, wy - wh); b.lineTo(wx - ww, wy + wh);
+    b.moveTo(wx + ww, wy - wh); b.lineTo(wx + ww, wy + wh);
+    b.stroke();
+    b.beginPath();
+    b.ellipse(wx, wy + wh, ww, ry, 0, 0, Math.PI);
+    b.stroke();
+  }
+
+  // 3. The AI node: a sparkle that scans the warehouse.
+  const ax = X(0.56), ay = Y(0.5);
+  strokeCubic(b, [[wx + ww + 1, wy], [wx + ww + 3, wy], [ax - 6, ay], [ax - 3.5 * cell, ay]], seg(p, 0.33, 0.39), rgba(LAVENDER, 0.6 * fade));
+  const pa = seg(p, 0.37, 0.43) * fade;
+  if (pa > 0) {
+    const pulse = 1 + 0.12 * Math.sin(p * TAU * 6);
+    sparkle(b, ax, ay, 4.6 * cell * pa * pulse, `rgba(255,255,255,${0.95 * pa})`);
+    sparkle(b, ax, ay, 2.2 * cell * pa, rgba(CORAL, pa));
+    ripple(b, ax, ay, ((p - 0.43) * 5) % 1, 7 * cell);
+  }
+
+  // 4. Three outputs (content, a lead, a journey), each approved in turn.
+  const outV = [0.12, 0.5, 0.88];
+  const fans = outV.map((v) => [P(0.6, 0.5), P(0.7, 0.5), P(0.7, v), P(0.79, v)] as [P2, P2, P2, P2]);
+  outV.forEach((v, i) => {
+    strokeCubic(b, fans[i], seg(p, 0.44 + i * 0.02, 0.52 + i * 0.02), rgba(LAVENDER, 0.55 * fade));
+    const po = seg(p, 0.5 + i * 0.03, 0.56 + i * 0.03) * fade;
+    if (po <= 0) return;
+    const cw = R.w * 0.15, ch = R.h * 0.2;
+    const card = { x: X(0.79), y: Y(v) - ch / 2, w: cw, h: ch };
+    frameIn(b, card, 1.2, 1, po);
+    b.fillStyle = `rgba(255,255,255,${0.95 * fade})`;
+    b.fillRect(card.x + cell * 1.6, card.y + ch * 0.28, (cw * 0.5) * seg(p, 0.54 + i * 0.03, 0.6 + i * 0.03), Math.max(1, cell));
+    b.fillStyle = rgba(LAVENDER, 0.6 * fade);
+    b.fillRect(card.x + cell * 1.6, card.y + ch * 0.58, (cw * 0.36) * seg(p, 0.56 + i * 0.03, 0.62 + i * 0.03), Math.max(0.7, cell * 0.6));
+    // Approval: a coral tick lands on the card's corner.
+    const pk = seg(p, 0.64 + i * 0.04, 0.69 + i * 0.04) * fade;
+    if (pk > 0) {
+      const tx = card.x + cw - cell * 2.4, ty = card.y + ch / 2, tr = cell * 1.9;
+      b.beginPath();
+      b.arc(tx, ty, tr * (0.6 + 0.4 * pk), 0, TAU);
+      b.fillStyle = rgba(CORAL, pk);
+      b.fill();
+      b.strokeStyle = `rgba(255,255,255,${pk})`;
+      b.beginPath();
+      b.moveTo(tx - tr * 0.45, ty);
+      b.lineTo(tx - tr * 0.1, ty + tr * 0.38);
+      b.lineTo(tx + tr * 0.5, ty - tr * 0.35);
+      b.stroke();
+      ripple(b, tx, ty, (p - (0.69 + i * 0.04)) / 0.08, 5 * cell);
+    }
+  });
+
+  // 5. The feedback loop: results return to the warehouse, under the drawing.
+  const loop: [P2, P2, P2, P2] = [P(0.86, 1.02), P(0.86, 1.24), [wx, Y(1.24)], [wx, wy + wh + ry + 1]];
+  strokeCubic(b, loop, seg(p, 0.72, 0.84), rgba(LILAC, 0.75 * fade), 2);
+
+  // Packets: data keeps moving once each path exists.
+  const flow = (k: number, off: number) => (((p * k + off) % 1) + 1) % 1;
+  const live = (a: number, z: number) => seg(p, a, z) * fade;
+  pipes.forEach((pts, i) => packet(b, pts, flow(7, i * 0.27), cell * 0.9, live(0.2, 0.24)));
+  fans.forEach((pts, i) => packet(b, pts, flow(6, i * 0.33), cell * 0.9, live(0.54, 0.58)));
+  [0, 0.5].forEach((o) => packet(b, loop, flow(4, o), cell * 1.05, live(0.84, 0.87), CORAL));
+}
+
 /* ---------- Component ---------- */
 
-export default function PixelScene({ variant }: { variant: PixelVariant }) {
+export default function PixelScene({ variant, frame: kind = "hero", playing = true }: {
+  variant: PixelVariant;
+  frame?: PixelFrame;
+  /** False holds the finished drawing still, e.g. a card until it's hovered. */
+  playing?: boolean;
+}) {
   const wrap = useRef<HTMLDivElement>(null);
   const ref = useRef<HTMLCanvasElement>(null);
   const [live, setLive] = useState(false);
+  const control = useRef<{ play: () => void; pause: () => void } | null>(null);
+  const playingRef = useRef(playing);
 
   useEffect(() => {
     const canvas = ref.current, box = wrap.current;
@@ -471,7 +671,7 @@ export default function PixelScene({ variant }: { variant: PixelVariant }) {
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const mark = buildMark(variant === "brand" ? AMPERSAND : webGlyph());
+    const mark = buildMark(variant === "brand" ? AMPERSAND : variant === "gtm" ? INFINITY : webGlyph());
     // The homepage's Handjet display face: a pixel font that survives the dot grid.
     const fontVar = getComputedStyle(document.documentElement).getPropertyValue("--font-handjet").trim();
     const serif = `${fontVar ? `${fontVar}, ` : ""}ui-monospace, monospace`;
@@ -485,7 +685,7 @@ export default function PixelScene({ variant }: { variant: PixelVariant }) {
     const actx = ambient.getContext("2d")!;
 
     let w = 0, h = 0, dpr = 1, step = 8, cols = 0, rows = 0;
-    let L = layout(1, 1, variant);
+    let L = layout(1, 1, variant, kind);
 
     const resize = () => {
       const r = box.getBoundingClientRect();
@@ -495,7 +695,7 @@ export default function PixelScene({ variant }: { variant: PixelVariant }) {
       cols = Math.ceil(w / step); rows = Math.ceil(h / step);
       for (const cv of [canvas, dots, ambient]) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
       buf.width = colour.width = cols; buf.height = colour.height = rows;
-      L = layout(w, h, variant);
+      L = layout(w, h, variant, kind);
       // Static dot grid: the matrix every lit dot sits on.
       actx.setTransform(dpr, 0, 0, dpr, 0, 0);
       actx.clearRect(0, 0, w, h);
@@ -513,6 +713,7 @@ export default function PixelScene({ variant }: { variant: PixelVariant }) {
       backdrop(bctx, cols, rows, step, L, t);
       const p = (t % LOOP) / LOOP;
       if (variant === "brand") paintBrand(bctx, step, L, p, serif);
+      else if (variant === "gtm") paintGtm(bctx, step, L, p);
       else paintWeb(bctx, step, L, p, w);
 
       const img = bctx.getImageData(0, 0, cols, rows);
@@ -594,18 +795,24 @@ export default function PixelScene({ variant }: { variant: PixelVariant }) {
     const loop = (now: number) => {
       raf = 0;
       frame((now - t0) / 1000);
-      if (visible && !document.hidden) raf = requestAnimationFrame(loop);
+      if (visible && playingRef.current && !document.hidden) raf = requestAnimationFrame(loop);
     };
-    const start = () => { if (!raf && !reduced && visible && !document.hidden) raf = requestAnimationFrame(loop); };
+    const start = () => { if (!raf && !reduced && visible && playingRef.current && !document.hidden) raf = requestAnimationFrame(loop); };
     const still = () => frame(LOOP * 0.88); // fully built
+    const isStill = () => reduced || !playingRef.current;
 
-    if (reduced) still(); else frame(0);
+    if (reduced || !playingRef.current) still(); else frame(0);
     setLive(true);
     start();
+    // A held card restarts from the beginning when played, like a video.
+    control.current = {
+      play: () => { t0 = performance.now(); start(); },
+      pause: () => { cancelAnimationFrame(raf); raf = 0; still(); },
+    };
     // Repaint once the serif loads, so the specimen uses it.
-    document.fonts?.ready.then(() => { if (reduced) still(); });
+    document.fonts?.ready.then(() => { if (isStill()) still(); });
 
-    const ro = new ResizeObserver(() => { resize(); if (reduced) still(); });
+    const ro = new ResizeObserver(() => { resize(); if (isStill()) still(); });
     ro.observe(box);
     const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) start(); });
     io.observe(box);
@@ -613,11 +820,17 @@ export default function PixelScene({ variant }: { variant: PixelVariant }) {
     document.addEventListener("visibilitychange", onVis);
     return () => {
       cancelAnimationFrame(raf);
+      control.current = null;
       ro.disconnect();
       io.disconnect();
       document.removeEventListener("visibilitychange", onVis);
     };
-  }, [variant]);
+  }, [variant, kind]);
+
+  useEffect(() => {
+    playingRef.current = playing;
+    if (playing) control.current?.play(); else control.current?.pause();
+  }, [playing]);
 
   return (
     <div ref={wrap} className={`svx-scene ${live ? "is-live" : ""}`} aria-hidden="true">

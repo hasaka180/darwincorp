@@ -8,6 +8,7 @@ import {
   type ReactNode,
 } from "react";
 import Link from "next/link";
+import PixelScene, { type PixelVariant } from "@/components/ww/PixelScene";
 
 type Service = {
   id: string;
@@ -19,8 +20,11 @@ type Service = {
   capabilities: string[];
   accent: string;
   icon: ReactNode;
-  video: string;
-  poster: string;
+  /** A clip that plays on hover, or */
+  video?: string;
+  poster?: string;
+  /** a dot-matrix motion graphic from the service page's hero. */
+  scene?: PixelVariant;
 };
 
 const Arrow = (
@@ -43,6 +47,15 @@ const ICON = {
   ai: (
     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
       <path d="M12 2c.7 4.8 4.5 8.6 9.3 9.3-4.8.7-8.6 4.5-9.3 9.3-.7-4.8-4.5-8.6-9.3-9.3C7.5 10.6 11.3 6.8 12 2Z" />
+    </svg>
+  ),
+  // Three nodes joined into one system, as in the GTM page's diagram.
+  gtm: (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+      <circle cx="5" cy="6" r="2.5" />
+      <circle cx="5" cy="18" r="2.5" />
+      <circle cx="18" cy="12" r="3" />
+      <path d="M7.5 6.5c4 .5 5 3.5 7.5 5M7.5 17.5c4-.5 5-3.5 7.5-5" strokeLinecap="round" />
     </svg>
   ),
 };
@@ -130,13 +143,34 @@ const SERVICES: Service[] = [
     video: "/video/ai-generative.mp4",
     poster: "/video/ai-generative.jpg",
   },
+  {
+    id: "gtm",
+    name: "GTM Engineering",
+    href: "/services/gtm-engineering",
+    tagline: "Data Pipelines · Automation · AI Agents",
+    blurb:
+      "We connect your data, automate the busywork and put AI agents to work on growth, with a person approving everything that reaches a customer.",
+    capabilities: [
+      "Data Pipelines",
+      "Warehouse & Reporting",
+      "Lead Enrichment",
+      "CRM Automation",
+      "AI Agents",
+      "Lifecycle Journeys",
+      "Attribution",
+    ],
+    accent: "#ff5b3a",
+    icon: ICON.gtm,
+    scene: "gtm",
+  },
 ];
 
 function ServiceCard({ s, onOpen }: { s: Service; onOpen: () => void }) {
   const vref = useRef<HTMLVideoElement>(null);
+  const [hot, setHot] = useState(false);
 
-  const play = () => vref.current?.play().catch(() => {});
-  const stop = () => vref.current?.pause();
+  const play = () => { setHot(true); vref.current?.play().catch(() => {}); };
+  const stop = () => { setHot(false); vref.current?.pause(); };
 
   return (
     <button
@@ -150,10 +184,14 @@ function ServiceCard({ s, onOpen }: { s: Service; onOpen: () => void }) {
       onClick={onOpen}
       aria-label={`Open ${s.name}`}
     >
-      <span className="service__media">
-        <video ref={vref} muted loop playsInline preload="none" poster={s.poster}>
-          <source src={s.video} type="video/mp4" />
-        </video>
+      <span className={`service__media${s.scene ? " service__media--scene" : ""}`}>
+        {s.scene ? (
+          <PixelScene variant={s.scene} frame="card" playing={hot} />
+        ) : (
+          <video ref={vref} muted loop playsInline preload="none" poster={s.poster}>
+            <source src={s.video} type="video/mp4" />
+          </video>
+        )}
       </span>
       <span className="service__scrim" />
       <span className="service__body">
@@ -233,17 +271,23 @@ function ServiceDetail({
             </div>
 
             <div className="detail__media">
-              <video
-                ref={vref}
-                key={service.id}
-                muted
-                loop
-                playsInline
-                autoPlay
-                poster={service.poster}
-              >
-                <source src={service.video} type="video/mp4" />
-              </video>
+              {service.scene ? (
+                <div className="detail__scene" key={service.id}>
+                  <PixelScene variant={service.scene} frame="card" playing={open} />
+                </div>
+              ) : (
+                <video
+                  ref={vref}
+                  key={service.id}
+                  muted
+                  loop
+                  playsInline
+                  autoPlay
+                  poster={service.poster}
+                >
+                  <source src={service.video} type="video/mp4" />
+                </video>
+              )}
             </div>
 
             <div className="detail__switch">

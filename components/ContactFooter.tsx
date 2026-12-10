@@ -54,6 +54,7 @@ const LINKS: { title: string; items: Item[] }[] = [
       { label: "Website redesign", href: "/services/website-redesign" },
       { label: "Motion design", href: "/services/motion-design" },
       { label: "AI creatives", href: "/services/ai-creatives" },
+      { label: "GTM engineering", href: "/services/gtm-engineering" },
     ],
   },
   {

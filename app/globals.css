@@ -1526,8 +1526,14 @@ a {
   position: relative;
   z-index: 1;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: clamp(16px, 1.6vw, 28px);
+}
+/* Four cards: two by two below laptop width, landscape so the pair isn't
+   taller than the screen. */
+@media (max-width: 1180px) {
+  .services__grid { grid-template-columns: repeat(2, 1fr); }
+  .services__grid .service { aspect-ratio: 4 / 3; }
 }
 
 /* wrapper carries the scroll reveal so it never fights the card's hover lift */
@@ -1575,6 +1581,29 @@ a {
 .service:hover .service__media video,
 .service:hover .service__media img {
   transform: scale(1.05);
+}
+
+/* Cards and detail views drawn as a dot-matrix scene (GTM engineering)
+   instead of a clip: the homepage dream sky behind the canvas. */
+.service__media--scene,
+.detail__scene {
+  overflow: hidden;
+  background:
+    radial-gradient(60% 45% at 50% 50%, rgba(152, 103, 179, 0.3), transparent 70%),
+    radial-gradient(80% 40% at 50% 100%, rgba(207, 116, 102, 0.3), transparent 70%),
+    linear-gradient(180deg, #12061f 0%, #1a0924 42%, #2b1130 74%, #44203a 100%);
+}
+.service__media--scene .svx-scene,
+.detail__scene .svx-scene { position: absolute; inset: 0; }
+.service__media--scene canvas,
+.detail__scene canvas { display: block; width: 100%; height: 100%; }
+.detail__scene {
+  position: relative;
+  height: 100%;
+  aspect-ratio: 3 / 4;
+  max-width: 100%;
+  border-radius: 18px;
+  filter: drop-shadow(0 40px 90px rgba(0, 0, 0, 0.6));
 }
 
 .service__scrim {
@@ -1820,8 +1849,12 @@ a {
   z-index: 1;
   margin-top: clamp(18px, 2vw, 26px);
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: clamp(16px, 1.6vw, 28px);
+}
+
+@media (min-width: 821px) and (max-width: 1180px) {
+  .services__links { grid-template-columns: repeat(2, 1fr); }
 }
 
 .services__link {
