@@ -367,19 +367,24 @@ a {
   margin-top: var(--hero-display-gap);
 }
 
-/* Dramatic blur-in entrance. */
+/* Dramatic blur-in entrance. It moves with `translate` and `scale`, not
+   `transform`: the hero pitch is placed with transform: translateY(100%),
+   and an animation holding `transform` (fill: both) wiped that out, lifting
+   the pitch and CTA to the top of the hero. */
 @keyframes blurIn {
   0% {
     opacity: 0;
     filter: blur(26px);
-    transform: translateY(16px) scale(1.02);
+    translate: 0 16px;
+    scale: 1.02;
     letter-spacing: 10px;
   }
 
   100% {
     opacity: 1;
     filter: blur(0);
-    transform: translateY(0) scale(1);
+    translate: 0 0;
+    scale: 1;
   }
 }
 
