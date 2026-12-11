@@ -25,14 +25,11 @@ export default function Hero() {
   const [posterReady, setPosterReady] = useState(false);
   // null = not probed yet, so nothing renders during the first pass
   const [canRender3D, setCanRender3D] = useState<boolean | null>(null);
-  // The dolly hands over to the copy near the end of the sticky scroll.
-  const [revealed, setRevealed] = useState(false);
 
   // Keep the Blender poster visible if the live scene cannot run.
   const skipScene = useCallback(() => {
     setCanRender3D(false);
     setSceneReady(false);
-    setRevealed(false);
   }, []);
 
   useEffect(() => {
@@ -84,17 +81,14 @@ export default function Hero() {
     setSceneReady(true);
   }, []);
 
-  // Scroll drives the whole hero once WebGL is in play, so the tall sticky
-  // section is set up from the capability probe rather than from first paint of
-  // the scene — otherwise the copy would show and then blink away.
+  // Scroll drives the camera once WebGL is in play, so the tall sticky section
+  // is set up from the capability probe rather than from first paint of the
+  // scene. The copy no longer waits for the scroll: it shows on load.
   const scrollDriven = canRender3D === true;
-  // Counting up behind a hidden layer would waste the effect entirely.
-  const counting = !scrollDriven || revealed;
 
   return (
     <section
       className={`hero${scrollDriven ? " hero--interactive" : ""}`}
-      data-hero-revealed={scrollDriven && revealed ? "true" : undefined}
     >
       <div className="hero__sticky">
       <div className="hero__frame">
@@ -121,7 +115,7 @@ export default function Hero() {
         </picture>
         {canRender3D && startScene && (
           <SceneBoundary onFail={skipScene}>
-            <HeroDreamScene onLoad={onLoad} onFail={skipScene} onReveal={setRevealed} />
+            <HeroDreamScene onLoad={onLoad} onFail={skipScene} />
           </SceneBoundary>
         )}
       </div>
@@ -130,9 +124,11 @@ export default function Hero() {
 
       <div className="hero__copy">
       {/* The page's main heading. It was a plain div, which left the
-          homepage with no h1 at all. */}
+          homepage with no h1 at all. The kicker line puts what the studio
+          sells in the h1 next to the slogan, matching the page title. */}
       <h1 className="hero__heading">
-        <span className="line-serif blur-in">THE MIRROR OF</span>
+        <span className="hero__kicker blur-in">Branding &amp; website design agency in Dubai</span>{" "}
+        <span className="line-serif blur-in">THE MIRROR OF</span>{" "}
         <span className="line-display blur-in">IMAGINATION</span>
       </h1>
 
@@ -145,19 +141,19 @@ export default function Hero() {
         <div className="hero__stats">
           <div className="stat">
             <span className="stat__num">
-              <Counter value={100} suffix="+" delay={700} start={counting} />
+              <Counter value={100} suffix="+" delay={700} />
             </span>
             <span className="stat__label">Projects</span>
           </div>
           <div className="stat">
             <span className="stat__num">
-              <Counter value={8} suffix="+Y" delay={850} start={counting} />
+              <Counter value={8} suffix="+Y" delay={850} />
             </span>
             <span className="stat__label">Experience</span>
           </div>
           <div className="stat">
             <span className="stat__num">
-              <Counter value={1000} suffix="+" duration={1900} delay={1000} start={counting} />
+              <Counter value={1000} suffix="+" duration={1900} delay={1000} />
             </span>
             <span className="stat__label">Deliverables</span>
           </div>

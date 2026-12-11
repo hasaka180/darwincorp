@@ -198,13 +198,12 @@ a {
 }
 
 .hero--interactive {
-  height: 260vh;
-  height: 260svh;
-  /* Nothing is laid over the opening frame: the gradient, then the headline,
-     then the pitch each ride in over the last stretch of the sticky dolly. */
-  --hero-scrim-in: clamp(0, calc((var(--hero-travel, 0) - 0.46) / 0.3), 1);
-  --hero-heading-in: clamp(0, calc((var(--hero-travel, 0) - 0.56) / 0.28), 1);
-  --hero-pitch-in: clamp(0, calc((var(--hero-travel, 0) - 0.64) / 0.28), 1);
+  /* Half a screen of scroll for the camera move. It was 260svh, with the
+     headline, pitch and CTA held back until ~2.6 screens in, so visitors from
+     search saw no words at all. The copy now shows on load; the scroll only
+     moves the camera. */
+  height: 150vh;
+  height: 150svh;
 }
 
 .hero__sticky {
@@ -223,16 +222,6 @@ a {
 }
 
 .hero__copy .hero__pitch {
-  pointer-events: auto;
-}
-
-/* Until the copy has arrived the CTA is invisible, so it must not take clicks
-   aimed at the scene behind it. */
-.hero--interactive .hero__copy .hero__pitch {
-  pointer-events: none;
-}
-
-.hero--interactive[data-hero-revealed="true"] .hero__copy .hero__pitch {
   pointer-events: auto;
 }
 
@@ -326,8 +315,10 @@ a {
     linear-gradient(to bottom, rgba(4, 7, 22, 0.15), transparent 28%);
 }
 
+/* Lighter over the opening frame, full once the camera has moved in. The
+   copy sits on it from the first paint, so it never drops below legible. */
 .hero--interactive .hero__scrim {
-  opacity: var(--hero-scrim-in);
+  opacity: calc(0.75 + 0.25 * var(--hero-travel, 0));
 }
 
 /* Headline overlay, lower-left like the reference. */
@@ -340,6 +331,20 @@ a {
   flex-direction: column;
   pointer-events: none;
   text-shadow: 0 6px 40px rgba(20, 40, 80, 0.35);
+}
+
+/* Small line above the slogan naming what the studio does. It is part of the
+   h1, so search engines read the services, not only "The Mirror of
+   Imagination". */
+.hero__kicker {
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: clamp(0.68rem, 0.85vw, 0.82rem);
+  line-height: 1.3;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.86);
+  margin-bottom: clamp(10px, 1.4vh, 18px);
 }
 
 .line-serif {
@@ -388,26 +393,6 @@ a {
 
 .hero__pitch.blur-in {
   animation-delay: 0.5s;
-}
-
-/* On the interactive hero the scroll reveal replaces the load-time entrance,
-   so the first frame is the scene and nothing else. */
-.hero--interactive .blur-in {
-  animation: none;
-}
-
-/* `translate` rather than `transform`, so the breakpoints that re-centre the
-   heading and the pitch keep their own transforms. */
-.hero--interactive .hero__heading {
-  opacity: var(--hero-heading-in);
-  translate: 0 calc((1 - var(--hero-heading-in)) * 26px);
-  will-change: opacity, translate;
-}
-
-.hero--interactive .hero__pitch {
-  opacity: var(--hero-pitch-in);
-  translate: 0 calc((1 - var(--hero-pitch-in)) * 26px);
-  will-change: opacity, translate;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -3553,21 +3538,30 @@ a {
   }
 
 
-  /* Hero: heading centered in the middle; pitch/stats/CTA at the bottom */
-  .hero__heading {
-    top: 44%;
-    bottom: auto;
-    left: 24px;
-    right: 24px;
-    transform: translateY(-50%);
+  /* Hero: heading, then pitch/stats/CTA, stacked from the bottom in normal
+     flow. Both were placed on their own (heading at mid-height, pitch 100px
+     up), so on a short phone they overlapped; stacked, they can't. */
+  .hero__copy {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: clamp(18px, 3.5vh, 32px);
+    padding: 96px 24px 100px;
+  }
+
+  .hero__kicker {
+    font-size: 9.5px;
+    letter-spacing: 0.08em;
+    margin-bottom: 8px;
+  }
+
+  .hero__heading,
+  .hero__pitch {
+    position: static;
+    transform: none;
   }
 
   .hero__pitch {
-    left: 24px;
-    right: 24px;
-    top: auto;
-    bottom: 100px;
-    transform: none;
     width: auto;
     align-items: flex-start;
     text-align: left;
@@ -6026,4 +6020,15 @@ a.contactp__detail:hover {
 }
 .careers__open a:hover {
   color: var(--ink);
+}
+
+/* Short phones (SE-sized, or with browser bars showing): the stacked hero
+   copy has to fit between the logo and the nav. */
+@media (max-width: 768px) and (max-height: 640px) {
+  .hero__copy { gap: 14px; padding-bottom: 92px; }
+  .hero__heading { --hero-serif-size: 2.1rem; --hero-display-size: 2.1rem; }
+  .hero__pitch-text { font-size: 10pt; }
+  .hero__stats { margin-top: 10px; }
+  .stat__num { font-size: 1.6rem; }
+  .hero__pitch .cta-btn { margin-top: 14px; }
 }
