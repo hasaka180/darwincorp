@@ -2,6 +2,7 @@ import { getPublishedItems as getItems, getPublishedItem as getItem } from "@/li
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { itemType, type JournalPost } from '@/lib/cases'
+import { journalLinks, journalTopic } from '@/lib/content/journal'
 import JournalView from '@/components/JournalView'
 import ModalCloseButton from '@/components/ModalCloseButton'
 import styles from '@/components/CaseStudyModal.module.css'
@@ -42,6 +43,7 @@ export async function generateMetadata({
       description,
       url: `/journal/${p.slug}`,
       publishedTime: p.date || undefined,
+      modifiedTime: p.modified,
       authors: p.author ? [p.author] : undefined,
       images: p.cover ? [{ url: p.cover }] : undefined,
     },
@@ -68,6 +70,7 @@ export default async function JournalPostPage({ params }: { params: Promise<{ sl
     description: p.metaDescription || p.excerpt || `${p.title}, from the Darwin Corp journal.`,
     image: abs(p.cover) ? [abs(p.cover)] : undefined,
     datePublished: p.date || undefined,
+    dateModified: p.modified,
     author: p.author
       ? { '@type': 'Person', name: p.author }
       : { '@type': 'Organization', name: 'Darwin Corp' },
@@ -115,7 +118,7 @@ export default async function JournalPostPage({ params }: { params: Promise<{ sl
         </>
       )}
       <ModalCloseButton className={styles.close} fallback="/journal" />
-      <JournalView data={p} shareUrl={shareUrl} />
+      <JournalView data={p} shareUrl={shareUrl} topic={journalTopic(p)} links={journalLinks(p)} />
     </div>
   )
 }

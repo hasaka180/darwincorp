@@ -75,7 +75,7 @@ const LINKS: { title: string; items: Item[] }[] = [
     items: [
       { label: "hello@thedarwin.co", href: "mailto:hello@thedarwin.co", ext: true },
       { label: "+971 55 535 5897", href: "https://wa.me/971555355897", ext: true },
-      { label: "Dubai, UAE", href: null },
+      { label: "Dubai, UAE", href: "/locations/dubai" },
     ],
   },
 ];

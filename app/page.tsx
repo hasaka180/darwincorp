@@ -8,7 +8,9 @@ import About from "@/components/About";
 import Testimonials from "@/components/Testimonials";
 import BestOfWeek from "@/components/BestOfWeek";
 import ContactFooter from "@/components/ContactFooter";
-import { getItems, itemType, type CaseStudy, type JournalPost } from "@/lib/cases";
+import { getPublishedItems as getItems } from "@/lib/published-content";
+import { itemType, type CaseStudy, type JournalPost } from "@/lib/cases";
+import { byPostedDate, journalTopic } from "@/lib/content/journal";
 import { SERVICES } from "@/lib/services";
 import { KNOWS_ABOUT, ORGANIZATION_ID, SAME_AS, SITE_DESCRIPTION, SITE_URL, STUDIO_ADDRESS } from "@/lib/seo";
 
@@ -82,15 +84,15 @@ export default async function Home() {
   const cases = all.filter((i): i is CaseStudy => itemType(i) === "work");
   // Featured items take the prominent slots; fill the rest to keep the grid full.
   const ordered = [...cases.filter((c) => c.featured), ...cases.filter((c) => !c.featured)];
-  // Newest journal posts for the "Best of the week" grid; flagged posts lead,
-  // then most recent first. Undated posts sort last rather than to the top.
-  const posts = all
-    .filter((i): i is JournalPost => !("sections" in i))
-    .sort((a, b) => {
-      if (!!a.featured !== !!b.featured) return a.featured ? -1 : 1;
-      return (b.date ?? "").localeCompare(a.date ?? "");
-    })
-    .slice(0, 2);
+  const journal = all.filter((item): item is JournalPost => item.type === "journal");
+  // A newly featured web guide can take the lead slot when it is newer than the cost guide.
+  const websiteGuide = journal
+    .filter(post => post.slug === "website-design-cost-dubai" || (post.featured && journalTopic(post) === "website-design"))
+    .sort(byPostedDate)[0];
+  const posts = [
+    websiteGuide,
+    journal.find(post => post.slug === "brand-identity-cost-dubai"),
+  ].filter((post): post is JournalPost => !!post);
 
   const featuredItems: FeaturedItem[] = ordered.slice(0, 6).map((c) => ({
     title: c.title,

@@ -178,10 +178,10 @@ export default function ContactSection({ projectBrief = false }: { projectBrief?
               <span className="contactp__detail-label">Phone / WhatsApp</span>
               +971 55 535 5897
             </a>
-            <span className="contactp__detail">
+            <Link className="contactp__detail" href="/locations/dubai">
               <span className="contactp__detail-label">Studio</span>
-              Dubai, UAE, working worldwide
-            </span>
+              Dubai, UAE, working worldwide ↗
+            </Link>
           </div>
 
           <div className="contactp__socials">

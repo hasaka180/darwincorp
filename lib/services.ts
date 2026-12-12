@@ -74,12 +74,12 @@ export const SERVICES: Service[] = [
     title: "AI Creatives",
     tagline: "AI Art Direction · Motion Design · Generative AI",
     summary:
-      "Striking, on-brand visuals at the speed of culture, art direction fused with generative tooling.",
+      "AI art direction in Dubai for brands planning a campaign. Explore visual concepts, storyboards and motion tests before committing to production.",
     cover: "/video/ai-generative.jpg",
     heroSubtitle:
-      "Generative campaigns, motion, and 3D, art-directed to stay on-brand and move at the speed of culture.",
+      "AI art direction for campaigns. See how a concept looks in stills, motion and 3D before you choose the creative direction.",
     overview:
-      "We blend human art direction with generative AI and 3D pipelines to produce campaign visuals, motion, and content fast, without losing the craft or the brand.",
+      "Bring us a campaign brief, your brand guidelines and the audience you want to reach. We explore visual directions, then turn the strongest idea into a storyboard and motion tests for your team to review.",
     capabilities: [
       "AI Art Direction",
       "Generative Imagery",

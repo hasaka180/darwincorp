@@ -19,16 +19,13 @@ export default function BestOfWeek({ posts }: { posts: JournalPost[] }) {
   if (!posts.length) return null;
 
   const [feature, second] = posts;
-  // With one post published the tile still needs artwork; it borrows the
-  // feature's rather than leaving a hole in the grid.
-  const pick = second ?? feature;
   const date = formatDate(feature.date);
 
   return (
     <section className="botw" id="journal" data-theme="light">
       <header className="botw__head reveal-up">
         <h2 className="botw__title">
-          Best of the week{" "}
+          Project guides{" "}
           <Link className="botw__title-link" href="/journal">
             See all posts →
           </Link>
@@ -56,24 +53,23 @@ export default function BestOfWeek({ posts }: { posts: JournalPost[] }) {
         <div className="botw__side">
           <div className="botw__ad reveal-up">
             <div className="botw__ad-top">
-              <span className="botw__ad-tag">• ADS</span>
+              <span className="botw__ad-tag">Free tool</span>
               <span className="botw__ad-plus" aria-hidden="true">+</span>
             </div>
-            <span className="botw__ad-kicker">Become a Broadcast Member</span>
-            <h4>Real talk in a corporate world</h4>
-            <a className="botw__ad-link" href="#">Learn more</a>
+            <span className="botw__ad-kicker">Website cost calculator</span>
+            <h4>What would your website cost?</h4>
+            <Link className="botw__ad-link" href="/tools/website-cost-calculator">Get an estimate in AED →</Link>
           </div>
 
-          {/* The index tile: the artwork is the next post, but the badge counts
-              everything published and the card goes to the journal itself. */}
-          <Link className="botw__pick reveal-up" href="/journal">
-            {pick.cover && (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img src={pick.cover} alt="" loading="lazy" />
-            )}
-            <span className="botw__badge">{posts.length}</span>
-            <span className="botw__pill">See all posts →</span>
-          </Link>
+          {second && (
+            <Link className="botw__pick reveal-up" href={`/journal/${second.slug}`}>
+              {second.cover && (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={second.cover} alt="" loading="lazy" />
+              )}
+              <span className="botw__pill">Brand identity costs in Dubai →</span>
+            </Link>
+          )}
         </div>
       </div>
     </section>

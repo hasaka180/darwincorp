@@ -8,9 +8,8 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
-        // The studio is password-gated and the ad landing pages are for paid
-        // traffic, not search; keep both out of the index.
-        disallow: ["/studio", "/api/", "/lp/"],
+        // Crawlers need access to paid landing pages to read their noindex tag.
+        disallow: ["/studio", "/api/"],
       },
       {
         // Client logos kept surfacing as the homepage's search thumbnail.
@@ -19,7 +18,7 @@ export default function robots(): MetadataRoute.Robots {
         // above are repeated here.
         userAgent: "Googlebot-Image",
         allow: "/",
-        disallow: ["/studio", "/api/", "/lp/", "/assets/logos/"],
+        disallow: ["/studio", "/api/", "/assets/logos/"],
       },
     ],
     sitemap: `${SITE_URL}/sitemap.xml`,

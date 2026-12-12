@@ -50,6 +50,7 @@ export interface JournalPost {
   category?: string
   author?: string
   date?: string
+  modified?: string
   cover?: string
   size?: 'lg' | 'md' | 'sm'
   featured?: boolean

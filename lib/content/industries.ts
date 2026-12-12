@@ -44,8 +44,8 @@ const briefs: IndustryBrief[] = [
     services: [["Website design & development", "website-development"], ["Brand identity", "brand-identity"]],
   },
   {
-    slug: "healthcare", title: "Website Design for Healthcare & Wellness", heading: "Care begins with clarity.",
-    description: "Healthcare and wellness websites with clear service information, approachable brand design and straightforward appointment enquiry paths.",
+    slug: "healthcare", title: "Healthcare Branding & Web Design in Dubai", heading: "Healthcare branding and websites for Dubai.",
+    description: "Explore how our Dubai studio designs healthcare brands and websites, from the Nadz Home Healthcare identity to service pages and appointment enquiries.",
     intro: "People exploring care need to understand the service, the team and the next step. We design the experience around clear information and a calm, usable interface.",
     sections: [{ title: "Explain the care available", body: "Service pages can describe what is offered, who provides it and how an enquiry works. Clinical statements and credentials should come from your approved content owners." }, { title: "Build a reassuring experience", body: "Readable typography, accessible controls and deliberate imagery help visitors navigate without unnecessary distraction. Practitioner profiles provide context where appropriate." }, { title: "Keep enquiries proportionate", body: "A first-contact form should collect only what the team needs to respond. Medical records, patient portals and clinical booking systems require a separately assessed implementation." }],
     checklist: ["Approved service descriptions and practitioner profiles", "Care coverage and contact process", "Brand imagery and permissions", "Booking requirements and data-handling responsibilities"],

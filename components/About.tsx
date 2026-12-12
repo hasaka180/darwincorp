@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef } from "react";
+import Link from "next/link";
 import dynamic from "next/dynamic";
 import useNearViewport from "@/components/useNearViewport";
 import SceneBoundary from "@/components/SceneBoundary";
@@ -91,7 +92,7 @@ export default function About() {
 
         <div ref={globeRef} className="about__card about__globe-card reveal-up">
           <div className="about__globe-head">
-            <span className="about__loc">Based in Dubai, UAE</span>
+            <Link className="about__loc" href="/locations/dubai">Our Dubai studio ↗</Link>
             <span className="about__status">
               <i className="about__dot" /> Available Worldwide
             </span>

@@ -12,12 +12,10 @@ import { TOOLS } from "@/lib/tools";
 
 import { SITE_URL } from "@/lib/seo";
 
-// Re-read content hourly so new cases and journal posts appear without a deploy.
+// Re-read content daily so new cases and journal posts appear without a deploy.
 export const revalidate = 86400;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const now = new Date();
-
   const roleRoutes: MetadataRoute.Sitemap = ROLES.map((role) => ({
     url: `${SITE_URL}/careers/${role.slug}`,
     lastModified: new Date(role.posted),
@@ -26,21 +24,20 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }));
 
   const staticRoutes: MetadataRoute.Sitemap = [
-    { url: `${SITE_URL}/`, lastModified: now, changeFrequency: "weekly", priority: 1 },
-    { url: `${SITE_URL}/services`, lastModified: now, changeFrequency: "monthly", priority: 0.9 },
-    { url: `${SITE_URL}/work`, lastModified: now, changeFrequency: "weekly", priority: 0.8 },
-    { url: `${SITE_URL}/cases`, lastModified: now, changeFrequency: "weekly", priority: 0.8 },
-    { url: `${SITE_URL}/journal`, lastModified: now, changeFrequency: "weekly", priority: 0.7 },
-    { url: `${SITE_URL}/contact`, lastModified: now, changeFrequency: "yearly", priority: 0.7 },
-    { url: `${SITE_URL}/careers`, lastModified: now, changeFrequency: "weekly", priority: 0.6 },
-    { url: `${SITE_URL}/privacy`, lastModified: now, changeFrequency: "yearly", priority: 0.3 },
-    { url: `${SITE_URL}/terms`, lastModified: now, changeFrequency: "yearly", priority: 0.3 },
-    { url: `${SITE_URL}/cookies`, lastModified: now, changeFrequency: "yearly", priority: 0.3 },
+    { url: `${SITE_URL}/`, changeFrequency: "weekly", priority: 1 },
+    { url: `${SITE_URL}/services`, changeFrequency: "monthly", priority: 0.9 },
+    { url: `${SITE_URL}/work`, changeFrequency: "weekly", priority: 0.8 },
+    { url: `${SITE_URL}/cases`, changeFrequency: "weekly", priority: 0.8 },
+    { url: `${SITE_URL}/journal`, changeFrequency: "weekly", priority: 0.7 },
+    { url: `${SITE_URL}/contact`, changeFrequency: "yearly", priority: 0.7 },
+    { url: `${SITE_URL}/careers`, changeFrequency: "weekly", priority: 0.6 },
+    { url: `${SITE_URL}/privacy`, changeFrequency: "yearly", priority: 0.3 },
+    { url: `${SITE_URL}/terms`, changeFrequency: "yearly", priority: 0.3 },
+    { url: `${SITE_URL}/cookies`, changeFrequency: "yearly", priority: 0.3 },
   ];
 
   const serviceRoutes: MetadataRoute.Sitemap = [...SERVICES, ...SERVICE_PAGES].map((s) => ({
     url: `${SITE_URL}/services/${s.slug}`,
-    lastModified: now,
     changeFrequency: "monthly",
     priority: 0.9,
   }));
@@ -52,10 +49,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const items = await getItems();
     contentRoutes = items.map((item) => {
       const isJournal = itemType(item) === "journal";
-      const date = isJournal ? (item as JournalPost).date : undefined;
+      const post = isJournal ? item as JournalPost : undefined;
+      const date = post?.modified ?? post?.date;
       return {
         url: `${SITE_URL}/${isJournal ? "journal" : "cases"}/${item.slug}`,
-        lastModified: date ? new Date(date) : now,
+        lastModified: date && Number.isFinite(Date.parse(date)) ? new Date(date) : undefined,
         changeFrequency: "monthly" as const,
         priority: 0.6,
       };

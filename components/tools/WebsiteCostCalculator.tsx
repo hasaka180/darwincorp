@@ -1,6 +1,8 @@
 'use client'
 
 import { useMemo, useState } from 'react'
+import { track } from '@/lib/analytics'
+import { landingSummary } from '@/lib/attribution'
 import { COUNTRIES } from '@/lib/countries'
 import {
   DEFAULT_ANSWERS, PRICES, SITE_TYPES, estimate, formatRange, summary,
@@ -50,6 +52,9 @@ export default function WebsiteCostCalculator() {
 
   async function submit(ev: React.FormEvent) {
     ev.preventDefault()
+    if (status === 'sending' || status === 'sent') return
+    const landing = landingSummary()
+    const source = 'tool:website-cost-calculator'
     setStatus('sending')
     setError('')
     try {
@@ -60,13 +65,14 @@ export default function WebsiteCostCalculator() {
           name: form.name, email: form.email, cc: form.cc, phone: form.phone,
           website: form.website, // honeypot
           service: 'Website cost calculator',
-          source: 'tool:website-cost-calculator',
+          source, landing,
           message: summary(a, e) + (form.note.trim() ? `\n\nNotes: ${form.note.trim()}` : ''),
         }),
       })
       const data = await res.json().catch(() => ({}))
       if (!res.ok || !data.ok) throw new Error(data.error || 'Something went wrong. Please try again.')
       setStatus('sent')
+      track('generate_lead', { form_source: source, lead_type: 'website_estimate', landing_page: landing?.landing_page })
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Something went wrong. Please try again.')
       setStatus('error')

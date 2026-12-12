@@ -18,7 +18,7 @@ import "./real-estate.css";
 // hands over to Darwin's own service content. All demo copy, text and links
 // are server-rendered; the client components only add motion and state.
 
-const TITLE = "Real Estate Website Design & Development";
+const TITLE = "Real Estate Website Design in Dubai";
 const DESCRIPTION =
   "Real estate website design in Dubai: custom property websites, off-plan launch pages, property search and branding for agencies and developers.";
 

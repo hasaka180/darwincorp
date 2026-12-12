@@ -618,7 +618,7 @@ function JournalEditor({ draft, set, isNew, setSlug, folder }: {
             <option value="sm">Small (text only)</option>
           </select>
         </label>
-        <label className={styles.inline}><input type="checkbox" checked={!!draft.featured} onChange={(e) => set({ featured: e.target.checked })} /> Featured (homepage)</label>
+        <label className={styles.inline}><input type="checkbox" checked={!!draft.featured} onChange={(e) => set({ featured: e.target.checked })} /> Feature on homepage (website design guides only)</label>
         <label>Reader background<input type="color" value={draft.bg ?? '#f3f1ee'} onChange={(e) => set({ bg: e.target.value })} /></label>
         <label>Reader text colour<input type="color" value={draft.fg ?? '#161310'} onChange={(e) => set({ fg: e.target.value })} /></label>
       </div>

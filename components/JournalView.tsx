@@ -1,5 +1,7 @@
 'use client'
 
+import Link from 'next/link'
+import type { ContentLink } from '@/lib/content/types'
 import type { CSSProperties } from 'react'
 import type { JournalPost } from '@/lib/cases'
 import MarkdownBody from './MarkdownBody'
@@ -37,9 +39,13 @@ function readingTime(body?: string): number | undefined {
 export default function JournalView({
   data,
   shareUrl,
+  topic,
+  links,
 }: {
   data: JournalPost
   shareUrl?: string
+  topic?: string
+  links: ContentLink[]
 }) {
   const date = formatDate(data.date)
   const mins = readingTime(data.body)
@@ -59,7 +65,11 @@ export default function JournalView({
           <div className={styles.heroMedia} style={{ backgroundImage: `url(${data.cover})` }} />
         )}
         <div className={styles.heroInner}>
-          {data.category && <div className={styles.heroCat}>{data.category}</div>}
+          {data.category && (
+            <div className={styles.heroCat}>
+              {topic ? <Link href={`/journal/category/${topic}`}>{data.category} ↗</Link> : data.category}
+            </div>
+          )}
           <h1 className={styles.heroTitle}>{data.title}</h1>
           {data.excerpt && <p className={styles.heroIntro}>{data.excerpt}</p>}
         </div>
@@ -76,6 +86,12 @@ export default function JournalView({
           <div>
             <span>Published</span>
             {date}
+          </div>
+        )}
+        {data.modified && (
+          <div>
+            <span>Updated</span>
+            {formatDate(data.modified)}
           </div>
         )}
         {mins && (
@@ -105,6 +121,14 @@ export default function JournalView({
             <h2 className={styles.heading}>Frequently asked questions</h2>
             <Faq items={data.faqs} />
           </div>
+        )}
+        {links.length > 0 && (
+          <nav className={`${styles.text} ${styles.prose}`} aria-label="Explore with Darwin" data-track="journal">
+            <h2>Explore with Darwin</h2>
+            <ul>
+              {links.map(link => <li key={link.href}><Link href={link.href}>{link.label}</Link></li>)}
+            </ul>
+          </nav>
         )}
       </div>
 

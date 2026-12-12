@@ -16,7 +16,7 @@ export const SERVICE_PAGES: LandingPage[] = [
     related: [{ label: "Website pricing", href: "/pricing/websites" }, { label: "Interactive website design", href: "/services/interactive-web-design" }, { label: "Website cost guide", href: "/journal/website-design-cost-dubai" }], projects: ["nadz-home-healthcare"],
   },
   {
-    slug: "interactive-web-design", title: "Interactive Website Design", heading: "Digital experiences that feel different.", eyebrow: "Websites · Interaction",
+    slug: "interactive-web-design", title: "Interactive Website Design", heading: "Interactive web design that invites exploration.", eyebrow: "Websites · Interaction",
     description: "Interactive website design that brings your brand to life through motion, creative coding and clear user journeys. Built by Darwin Corp for brands worldwide.", image: "/assets/motion/botanical.webp", imageAlt: "Botanical artwork from Darwin’s animation repository",
     intro: "Interaction should help someone understand, explore or decide. We design motion around the story your business needs to tell, with a readable experience underneath it.",
     sections: [
@@ -74,9 +74,9 @@ export const SERVICE_PAGES: LandingPage[] = [
     related: [{ label: "Interactive websites", href: "/services/interactive-web-design" }, { label: "Social media creative", href: "/services/social-media-design" }, { label: "Motion and website experience", href: "/journal/motion-design-website-experience" }], projects: ["realpha"],
   },
   {
-    slug: "ai-creative-production", title: "AI Creative Production", heading: "New tools. A clear creative point of view.", eyebrow: "Creative production · Generative AI",
-    description: "Art-directed AI creative production from Darwin Corp. Campaign concepts, generative visuals and content variations shaped by human creative direction.", image: "/video/ai-generative.jpg", imageAlt: "Darwin generative creative production artwork",
-    intro: "Generating an image is one step in production. A useful brand asset also needs a clear idea, consistent art direction, careful selection and finishing.",
+    slug: "ai-creative-production", title: "AI Creative Production", seoTitle: "AI Product Imagery & Campaign Production | Darwin Corp", heading: "One product. A full set of campaign images.", eyebrow: "Creative production · Generative AI",
+    description: "AI product imagery for online shops, social ads and launch campaigns. We combine product photography with generated settings and prepare each format for delivery.", image: "/video/ai-generative.jpg", imageAlt: "Darwin generative creative production artwork",
+    intro: "Start with an approved product shot. For a fragrance launch, for example, we can keep the bottle and label intact while changing the setting, lighting and crop for a shop banner, a vertical story and a print ad.",
     sections: [{ title: "Define the visual direction", body: "We establish mood, composition, colour and subject treatment before producing variations. References and brand rules keep the exploration connected to the brief." }, { title: "Explore with intent", body: "Generative tools can open up visual directions and concept variations. We review outputs for consistency, unwanted details and whether they communicate the intended idea." }, { title: "Finish for the real application", body: "Selected outputs are refined and adapted for their placement. Product accuracy, text, crops and asset permissions are reviewed as part of the production brief." }],
     scope: { title: "Creative direction stays in the loop.", body: "We agree how synthetic imagery will be used and which details must remain accurate. Some briefs still need photography, illustration or conventional 3D production.", items: ["Brief, references and asset review", "Concept and style exploration", "Selection, refinement and compositing", "Channel formats and final checks"] },
     faqs: [{ q: "Can AI reproduce our product exactly?", a: "Exact product representation should not be assumed. Depending on the brief, we may use supplied product photography, compositing or conventional 3D to preserve important details." }, { q: "Can you create a consistent series?", a: "We can develop a common art direction and review a set of outputs together. The level of repeatability depends on the subject, tools and required variations." }],
