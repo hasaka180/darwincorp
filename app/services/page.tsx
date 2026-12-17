@@ -44,6 +44,7 @@ export default function ServicesPage() {
           <span className="subpage__eyebrow">Explore our capabilities</span>
           <h2 className="subpage__title">Find the right expertise.</h2>
           <ExpertiseCards />
+          <Link className="svcp__more-link" href="/services/webmcp">WebMCP integration for browser assistants ↗</Link>
         </section>
       </section>
       <ContactFooter />

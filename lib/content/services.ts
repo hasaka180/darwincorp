@@ -2,6 +2,24 @@ import type { LandingPage } from "./types";
 
 export const SERVICE_PAGES: LandingPage[] = [
   {
+    slug: "webmcp", title: "WebMCP Integration", heading: "Let AI assistants use your website tools.", eyebrow: "Web development · WebMCP",
+    seoTitle: "WebMCP Integration for Business Websites | Darwin Corp",
+    description: "We connect website calculators, catalogues and availability checks to compatible browser assistants, using the same rules your customers see on screen.",
+    image: "/video/website.jpg", imageAlt: "Darwin website design on a laptop",
+    intro: "A buyer asks an assistant how much a five-page website with a CMS costs. Instead of guessing from a pricing page, the assistant can ask the website calculator directly.",
+    sections: [
+      { title: "Try a website estimate", body: "In a browser with a compatible agent, ask for Darwin’s starter website estimate for five pages with an editable CMS. Compare the answer with our website cost calculator. Both run the same calculation in AED." },
+      { title: "Compare AI payback", body: "Our second tool takes eight figures, including sales margin and missed enquiries. It returns three scenarios in US dollars and keeps saved staff hours separate from cash profit." },
+      { title: "Keep people in control", body: "Our tools calculate with the numbers supplied for that request. They cannot read your contact form, send an enquiry or place an order. You decide whether to take the next step." },
+    ],
+    scope: { title: "Start with one customer task.", body: "We map the questions your customers ask, connect a tool to your existing business rules and check its answers against the website. Visitors can still use the usual interface in every browser.", items: ["Review one customer journey", "Define inputs, permissions and outputs", "Connect the existing calculation or lookup", "Test supported browsers and the fallback experience"] },
+    faqs: [
+      { q: "Does this work in every browser?", a: "Support is still evolving. The browser must expose WebMCP and the assistant must know how to use it. The visible calculators work independently." },
+      { q: "Can you add this to an existing website?", a: "Yes, if we can connect to the rules or data behind the task. We first check how prices, availability or product information are kept up to date." },
+    ],
+    related: [{ label: "Website cost calculator", href: "/tools/website-cost-calculator" }, { label: "AI profit calculator", href: "/tools/ai-profit-calculator" }, { label: "Custom web development", href: "/services/custom-web-development" }],
+  },
+  {
     slug: "custom-web-development", title: "Custom Website Development", heading: "A website built around your business.", eyebrow: "Websites · Custom development",
     description: "Custom website design and development for clients worldwide, from our Dubai studio. Considered UX, distinctive design and a codebase built to grow.",
     image: "/video/website.jpg", imageAlt: "Darwin website design and development artwork",

@@ -1,3 +1,4 @@
+import { TOOLS } from "@/lib/tools";
 import { SERVICES } from "@/lib/services";
 import { SERVICE_PAGES } from "@/lib/content/services";
 import { INDUSTRY_PAGES } from "@/lib/content/industries";
@@ -35,6 +36,10 @@ export function GET() {
     "## Pricing",
     line("Pricing overview", "/pricing"),
     ...PRICING_PAGES.map((p) => line(p.title, `/pricing/${p.slug}`, p.description)),
+    "",
+    "## Free calculators",
+    ...TOOLS.map(tool => line(tool.label, tool.href, tool.description)),
+    "Compatible browser assistants can use darwin_website_estimate (AED) and darwin_ai_payback (USD) for read-only calculations. Neither submits a form.",
     "",
     "## Work",
     line("Portfolio", "/work", "selected branding and website projects"),

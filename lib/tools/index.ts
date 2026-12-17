@@ -7,6 +7,11 @@ export const TOOLS: ContentLink[] = [
     href: '/tools/website-cost-calculator',
     description: 'Estimate the cost of a new website or redesign in Dubai and the UAE, then request an exact proposal.',
   },
+  {
+    label: 'AI Profit Calculator',
+    href: '/tools/ai-profit-calculator',
+    description: 'See what answering missed enquiries, following up quotes and automating admin could earn, and how fast AI would pay for itself.',
+  },
 ]
 
 /** In progress, named on /tools without a link. */

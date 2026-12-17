@@ -1,0 +1,32 @@
+/* Additions to WebsiteCostCalculator.module.css (layout, result panel and form come from there). */
+.fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+
+.field { display: flex; flex-direction: column; gap: 8px; padding: 16px 18px; border: 1px solid #d9d0d8; border-radius: 18px; background: #f7f4f6; transition: border-color .2s; }
+.field:focus-within { border-color: #512737; outline: 2px solid #ad71a0; outline-offset: 3px; }
+.fieldLabel { font-size: 14px; font-weight: 500; }
+.fieldHint { font-size: 12px; line-height: 1.5; color: #665c65; }
+
+.input { display: flex; align-items: baseline; gap: 6px; }
+.input input { flex: 1; min-width: 0; width: 100%; border: 0; background: transparent; padding: 0; font: 400 30px/1.1 var(--font-instrument), Georgia, serif; color: #211b23; -moz-appearance: textfield; }
+.input input:focus { outline: none; }
+.input input::-webkit-outer-spin-button, .input input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.affix { font-size: 13px; color: #796579; }
+
+.switch { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 4px; margin-bottom: 26px; border-radius: 999px; background: rgba(255, 255, 255, .07); }
+.switch button { border: 0; border-radius: 999px; padding: 9px 6px; background: transparent; color: #d8c9d6; font: inherit; font-size: 12px; cursor: pointer; transition: background .2s, color .2s; }
+.switch button:hover { color: #f6eff5; }
+.switch button.active { background: #efdeeb; color: #2b172b; }
+.switch button:focus-visible { outline: 2px solid #dfb7d0; outline-offset: 2px; }
+
+.kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: -8px 0 22px; }
+.kpis div { display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; border-radius: 14px; background: rgba(255, 255, 255, .06); }
+.kpis span { font-size: 11px; color: #c9b5c5; }
+.kpis strong { font-weight: 500; font-size: 15px; color: #f6eff5; }
+
+.error { font-size: 13px; color: #922437; }
+.report { display: inline-block; font-size: 13px; margin-bottom: 22px; text-decoration: underline; text-underline-offset: 4px; }
+.kpis strong { overflow-wrap: anywhere; }
+@media (max-width: 400px) {
+  .switch button { padding-inline: 2px; font-size: 11px; }
+  .kpis div { padding: 10px; }
+}

@@ -7,6 +7,7 @@ import Navbar from "@/components/Navbar";
 import ScrollReveal from "@/components/ScrollReveal";
 import CookieConsent from "@/components/CookieConsent";
 import AdSense from "@/components/AdSense";
+import BrowserTools from "@/components/BrowserTools";
 import GoogleTagManager from "@/components/GoogleTagManager";
 import PromoPopup from "@/components/PromoPopup";
 import StructuredData from "@/components/StructuredData";
@@ -84,6 +85,7 @@ export default function RootLayout({
       className={`${instrument.variable} ${handjet.variable} ${inter.variable}`}
     >
       <body>
+        <BrowserTools />
         <GoogleTagManager />
         <StructuredData data={organizationData} />
         <SmoothScroll />
