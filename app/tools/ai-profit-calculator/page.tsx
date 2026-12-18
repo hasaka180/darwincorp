@@ -9,7 +9,7 @@ import styles from "@/components/ExplorePage.module.css";
 
 const PATH = "/tools/ai-profit-calculator";
 const TITLE = "AI ROI Calculator for Small Businesses";
-const DESCRIPTION = "Will AI pay for itself in your business? Estimate the profit from answering missed enquiries, following up quotes and automating admin, and how fast it pays back. Free, no sign-up.";
+const DESCRIPTION = "Will AI pay for itself? Estimate the profit from answering missed enquiries, following up quotes and automating admin, and how fast it pays back.";
 
 export const metadata = pageMetadata(TITLE, DESCRIPTION, PATH);
 

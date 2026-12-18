@@ -6,7 +6,7 @@ import styles from "@/components/ExplorePage.module.css";
 
 export const metadata = pageMetadata(
   "Free Tools for Websites and Brands",
-  "Free tools from Darwin Corp for founders, marketers and growing businesses: estimate a website budget, check whether AI would pay for itself, and plan your next project.",
+  "Free tools from Darwin Corp: estimate a website budget in Dubai or check whether AI would pay for itself in your business. No sign-up.",
   "/tools",
 );
 
