@@ -3,6 +3,11 @@ import type { ContentLink } from '@/lib/content/types'
 /** Live tools, listed on /tools and in the sitemap. Add the next one here when it ships. */
 export const TOOLS: ContentLink[] = [
   {
+    label: 'Google Maps Rank Checker',
+    href: '/tools/google-maps-rank-checker',
+    description: 'See where your Dubai business ranks on Google Maps from 25 points around it, and which competitors hold the top three.',
+  },
+  {
     label: 'Website Cost Calculator',
     href: '/tools/website-cost-calculator',
     description: 'Estimate the cost of a new website or redesign in Dubai and the UAE, then request an exact proposal.',

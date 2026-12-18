@@ -62,6 +62,16 @@ const SECTIONS: LegalSection[] = [
             IP address to rate-limit our lead form against spam.
           </li>
           <li>
+            <strong>Google Maps rank checks.</strong> If you use our rank
+            checker, we keep the public listing you chose, the search you
+            entered and the results, so the report link keeps working. Anyone
+            with the link can open it. To limit use, we also keep a scrambled
+            version of your IP address for up to two days, never the address
+            itself. Searches run through a search-results provider, which
+            receives the business name, search and locations but nothing about
+            you.
+          </li>
+          <li>
             <strong>Cookie data.</strong> Only what is described in our{" "}
             <Link href="/cookies">Cookie Policy</Link>.
           </li>
@@ -145,6 +155,7 @@ const SECTIONS: LegalSection[] = [
         <ul>
           <li>Website hosting and content delivery.</li>
           <li>Our content database and media storage for this site.</li>
+          <li>A search-results provider, for our Google Maps rank checker.</li>
           <li>Transactional email delivery, for form submissions sent to our inbox.</li>
           <li>Email, file storage, project management and accounting tools.</li>
           <li>
@@ -284,8 +295,8 @@ export default function PrivacyPage() {
       eyebrow="Legal"
       title="Privacy Policy"
       lead="What we collect when you talk to us or use this site, why we collect it, and how to get it back or have it removed."
-      // Enquiry attribution added; Terms and Cookies keep the shared date.
-      updated="24 November 2026"
+      // Maps rank checker added; Terms and Cookies keep the shared date.
+      updated="18 December 2026"
       sections={SECTIONS}
     />
   );
