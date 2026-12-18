@@ -285,6 +285,10 @@
       [
         "Technologies",
         "/technologies"
+      ],
+      [
+        "Google Maps ranking checker",
+        "/tools/google-maps-rank-checker"
       ]
     ]
   },
