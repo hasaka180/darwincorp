@@ -106,6 +106,12 @@ export const STUDIO_ADDRESS = {
 export const SITE_DESCRIPTION =
   "Darwin Corp is a motion-driven creative studio based in Dubai, working with brands worldwide on interactive websites, brand identity and AI creative production.";
 
+/**
+ * The Google Maps listing, by its CID. Used as hasMap on the homepage
+ * ProfessionalService (a Place), which plain Organization can't carry.
+ */
+export const MAPS_URL = "https://www.google.com/maps?cid=1099425387820048137";
+
 /** Profiles that are the same entity as this domain, incl. the Business Profile. */
 export const SAME_AS = [
   "https://www.instagram.com/thedarwin_co/",

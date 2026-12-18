@@ -12,7 +12,7 @@ import { getPublishedItems as getItems } from "@/lib/published-content";
 import { itemType, type CaseStudy, type JournalPost } from "@/lib/cases";
 import { byPostedDate, journalTopic } from "@/lib/content/journal";
 import { SERVICES } from "@/lib/services";
-import { KNOWS_ABOUT, ORGANIZATION_ID, SAME_AS, SITE_DESCRIPTION, SITE_URL, STUDIO_ADDRESS } from "@/lib/seo";
+import { KNOWS_ABOUT, MAPS_URL, ORGANIZATION_ID, SAME_AS, SITE_DESCRIPTION, SITE_URL, STUDIO_ADDRESS } from "@/lib/seo";
 
 export const revalidate = 86400;
 
@@ -36,6 +36,7 @@ const ORG_LD = {
   // Same address as the site-wide Organization; two different addresses under
   // one @id read as conflicting facts about the business.
   address: STUDIO_ADDRESS,
+  hasMap: MAPS_URL,
   areaServed: "Worldwide",
   knowsAbout: KNOWS_ABOUT,
   // Shared with the site-wide Organization schema so the two can't drift.
