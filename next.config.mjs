@@ -23,15 +23,8 @@ const nextConfig = {
     return [
       { source: "/locations/sweden", destination: "/locations/worldwide", permanent: true },
       { source: "/locations/finland", destination: "/locations/worldwide", permanent: true },
-    ];
-  },
-  // The Dubai growth landing page is its own Next.js app (basePath
-  // /business-growth-dubai), served here so it lives on this domain.
-  async rewrites() {
-    const landing = "https://darwin-business-growth-dubai.netlify.app/business-growth-dubai";
-    return [
-      { source: "/business-growth-dubai", destination: landing },
-      { source: "/business-growth-dubai/:path*", destination: `${landing}/:path*` },
+      // The Dubai growth landing page moved to its own domain.
+      { source: "/business-growth-dubai/:path*", destination: "https://darwindubai.com/:path*", permanent: true },
     ];
   },
   async headers() {
