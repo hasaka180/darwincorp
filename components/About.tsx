@@ -164,6 +164,13 @@ export default function About() {
           </div>
         </a>
         </div>
+
+        <a className="about__also reveal-up" href="https://backthelocals.com/" target="_blank" rel="noopener">
+          <span>
+            <strong>Back The Locals</strong> Websites and Google help for small-town businesses, by Darwin Corp.
+          </span>
+          <span className="about__learn">Visit site →</span>
+        </a>
       </div>
     </section>
   );
